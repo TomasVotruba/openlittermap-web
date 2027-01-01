@@ -18,7 +18,7 @@ class AdminTwoFactor
 
     private const array ADMIN_ROLES = ['admin', 'superadmin'];
 
-    public function __construct(private Google2FA $google2fa)
+    public function __construct(private readonly Google2FA $google2fa)
     {
     }
 

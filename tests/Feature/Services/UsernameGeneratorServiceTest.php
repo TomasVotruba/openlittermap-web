@@ -51,7 +51,7 @@ class UsernameGeneratorServiceTest extends TestCase
 
         // Anonymous class overrides generate() to always build the same username
         $service = new class($username) {
-            public function __construct(private string $forced) {}
+            public function __construct(private readonly string $forced) {}
 
             public function generate(): string
             {

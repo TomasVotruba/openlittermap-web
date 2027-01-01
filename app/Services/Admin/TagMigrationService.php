@@ -23,7 +23,7 @@ use Throwable;
 
 final class TagMigrationService
 {
-    public function __construct(private TagCatalogue $catalogue) {}
+    public function __construct(private readonly TagCatalogue $catalogue) {}
 
     public function enabled(): bool
     {

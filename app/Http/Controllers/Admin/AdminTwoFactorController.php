@@ -20,7 +20,7 @@ class AdminTwoFactorController extends Controller
 
     private const int LOCKOUT_SECONDS = 3600;
 
-    public function __construct(private AdminTwoFactor $twoFactor)
+    public function __construct(private readonly AdminTwoFactor $twoFactor)
     {
     }
 

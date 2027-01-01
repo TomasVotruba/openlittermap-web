@@ -15,7 +15,7 @@ class PhotoObserver
     private const array LOCATION_COLUMNS = ['country_id', 'state_id', 'city_id'];
 
     public function __construct(
-        private ClusteringService $clustering,
+        private readonly ClusteringService $clustering,
     ) {
     }
 

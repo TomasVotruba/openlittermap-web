@@ -22,7 +22,7 @@ class EmailWebhookTest extends TestCase
     private function fakeValidator(bool $valid): void
     {
         $this->app->instance(MessageValidator::class, new class($valid) extends MessageValidator {
-            public function __construct(private bool $ok)
+            public function __construct(private readonly bool $ok)
             {
             }
 

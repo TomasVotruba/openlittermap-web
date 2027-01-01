@@ -20,7 +20,7 @@ class AchievementsController extends Controller
         'object',
     ];
 
-    public function __construct(private AchievementRepository $repository) {}
+    public function __construct(private readonly AchievementRepository $repository) {}
 
     /**
      * Return hierarchically organized achievements

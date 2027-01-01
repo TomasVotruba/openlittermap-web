@@ -86,7 +86,7 @@ class InMemoryRedis
         $redis = $this;
         $pipe = new class($redis) {
             public function __construct(
-                private InMemoryRedis $redis,
+                private readonly InMemoryRedis $redis,
             ) {
             }
             /** catch any Redis command, run it on the real redis, then return $this */
@@ -180,7 +180,7 @@ class InMemoryRedis
 
 class InMemoryRedisFactory implements RedisFactory
 {
-    private InMemoryRedis $conn;
+    private readonly InMemoryRedis $conn;
     public function __construct()
     {
         $this->conn = new InMemoryRedis;

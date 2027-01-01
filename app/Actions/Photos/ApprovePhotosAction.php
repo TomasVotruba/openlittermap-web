@@ -12,7 +12,7 @@ use LogicException;
 
 final class ApprovePhotosAction
 {
-    public function __construct(private ClusteringService $clustering) {}
+    public function __construct(private readonly ClusteringService $clustering) {}
 
     /**
      * Callers supply the admin or teacher eligibility scope. Return only rows this

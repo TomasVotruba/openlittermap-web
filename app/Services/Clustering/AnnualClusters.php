@@ -8,7 +8,7 @@ use RuntimeException;
 
 final class AnnualClusters
 {
-    public function __construct(private ClusteringService $grid) {}
+    public function __construct(private readonly ClusteringService $grid) {}
 
     /** Check the requested range before replacing the first year of a backfill. */
     public function missingTileYear(int $first, int $last): ?int

@@ -26,10 +26,10 @@ use Illuminate\Support\Facades\Log;
 class UploadPhotoController extends Controller
 {
     public function __construct(
-        private MakeImageAction $makeImageAction,
-        private UploadPhotoAction $uploadPhotoAction,
-        private ResolveLocationAction $resolveLocationAction,
-        private MetricsService $metricsService,
+        private readonly MakeImageAction $makeImageAction,
+        private readonly UploadPhotoAction $uploadPhotoAction,
+        private readonly ResolveLocationAction $resolveLocationAction,
+        private readonly MetricsService $metricsService,
     ) {}
 
     /**

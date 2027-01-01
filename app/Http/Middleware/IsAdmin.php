@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class IsAdmin
 {
-    public function __construct(private AdminTwoFactor $twoFactor)
+    public function __construct(private readonly AdminTwoFactor $twoFactor)
     {
     }
 

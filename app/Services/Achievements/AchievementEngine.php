@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\Log;
 class AchievementEngine
 {
     public function __construct(
-        private AchievementRepository $repository,
-        private iterable /* AchievementChecker[] */ $checkers,
+        private readonly AchievementRepository $repository,
+        private readonly iterable /* AchievementChecker[] */ $checkers,
     ) {}
 
     /**

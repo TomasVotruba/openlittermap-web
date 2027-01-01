@@ -12,7 +12,7 @@ class WorldClusterRollup
     private const int SOURCE = 8;
     private const float TOLERANCE = 1e-7;
 
-    public function __construct(private ClusteringService $grid) {}
+    public function __construct(private readonly ClusteringService $grid) {}
 
     private function sourceIndex(int $year): string
     {

@@ -11,7 +11,7 @@ class ReverseGeocodeLocationAction
 {
     private const int DEFAULT_RETRY_SECONDS = 30;
 
-    public function __construct(private Client $client) {}
+    public function __construct(private readonly Client $client) {}
 
     /**
      * Cache successful LocationIQ results at roughly 111 m precision.

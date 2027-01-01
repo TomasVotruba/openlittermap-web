@@ -22,9 +22,9 @@ use Illuminate\Support\Facades\Route;
 class AdminController extends Controller
 {
     public function __construct(
-        private MetricsService $metricsService,
-        private ApprovePhotosAction $approvePhotos,
-        private AddTagsToPhotoAction $addTagsAction,
+        private readonly MetricsService $metricsService,
+        private readonly ApprovePhotosAction $approvePhotos,
+        private readonly AddTagsToPhotoAction $addTagsAction,
     ) {
     }
 

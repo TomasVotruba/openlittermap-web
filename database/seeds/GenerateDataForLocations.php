@@ -20,7 +20,7 @@ use Faker\Factory as Faker;
 class GenerateDataForLocations extends Seeder
 {
     public function __construct(
-        private AddTagsToPhotoAction $addTagsAction,
+        private readonly AddTagsToPhotoAction $addTagsAction,
     ) {
     }
 

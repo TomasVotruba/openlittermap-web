@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminImpersonateController extends Controller
 {
-    public function __construct(private AdminTwoFactor $twoFactor)
+    public function __construct(private readonly AdminTwoFactor $twoFactor)
     {
     }
 

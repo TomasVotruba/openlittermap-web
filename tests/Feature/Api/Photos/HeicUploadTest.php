@@ -653,7 +653,7 @@ class HeicUploadTest extends TestCase
         file_put_contents($tempPath, 'fake image content');
 
         return new class($tempPath, $name, $mimeType) extends UploadedFile {
-            private string $fakeMime;
+            private readonly string $fakeMime;
 
             public function __construct(string $path, string $name, string $mimeType)
             {
@@ -680,7 +680,7 @@ class HeicUploadTest extends TestCase
         file_put_contents($tempPath, $header);
 
         return new class($tempPath, $name, $mimeType) extends UploadedFile {
-            private string $fakeMime;
+            private readonly string $fakeMime;
 
             public function __construct(string $path, string $name, string $mimeType)
             {

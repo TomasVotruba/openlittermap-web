@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class PhotoTagsController extends Controller
 {
     public function __construct(
-        private AddTagsToPhotoAction $addTagsToPhotoActionNew,
+        private readonly AddTagsToPhotoAction $addTagsToPhotoActionNew,
     ) {
     }
 

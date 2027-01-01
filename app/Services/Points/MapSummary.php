@@ -14,7 +14,7 @@ class MapSummary
 {
     private const array EMPTY = ['photos' => 0, 'brands' => 0, 'people' => 0, 'teams' => 0];
 
-    public function __construct(private ClusteringService $grid, private PublicClusters $clusters) {}
+    public function __construct(private readonly ClusteringService $grid, private readonly PublicClusters $clusters) {}
 
     public function points(Builder $photos): array
     {

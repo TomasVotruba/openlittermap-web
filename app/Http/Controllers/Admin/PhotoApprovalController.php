@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class PhotoApprovalController extends Controller
 {
-    public function __construct(private PhotoApprovalService $approvals) {}
+    public function __construct(private readonly PhotoApprovalService $approvals) {}
 
     public function approvePage(ApprovePageRequest $request, int $user): JsonResponse
     {

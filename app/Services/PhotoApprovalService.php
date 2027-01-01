@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 final class PhotoApprovalService
 {
-    public function __construct(private ApproveReviewBatch $batch) {}
+    public function __construct(private readonly ApproveReviewBatch $batch) {}
 
     /** Caller holds the owner lock. Use a current read even after taking a snapshot. */
     private function ensureIdle(int $userId): void

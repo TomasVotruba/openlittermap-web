@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class AdminTagsController extends Controller
 {
-    public function __construct(private TagMigrationService $service) {}
+    public function __construct(private readonly TagMigrationService $service) {}
 
     public function index(TagCatalogue $catalogue): JsonResponse
     {

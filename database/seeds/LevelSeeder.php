@@ -12,7 +12,7 @@ class LevelSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         $levels = [
             ['id' => 1, 'xp' => 10, 'level' => 1],

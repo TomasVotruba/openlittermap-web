@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class LeaveTeamAction
 {
-    public function run(User $user, Team $team)
+    public function run(User $user, Team $team): void
     {
         $this->assignTeamLeader($user, $team);
 

@@ -36,7 +36,7 @@ class Resize500x500 extends Command
      *
      * @return int
      */
-    public function handle()
+    public function handle(): void
     {
         // Get a batch of images with bounding boxes to resize
         Photo::where([

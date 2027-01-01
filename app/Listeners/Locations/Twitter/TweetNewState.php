@@ -12,7 +12,7 @@ class TweetNewState
      *
      * @return void
      */
-    public function handle (NewStateAdded $event)
+    public function handle (NewStateAdded $event): void
     {
         if (app()->environment() === 'production')
         {

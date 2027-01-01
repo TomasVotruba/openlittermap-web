@@ -35,7 +35,7 @@ class UpdateCitiesCreatedby extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         $cities = City::whereNull('created_by')->get();
 

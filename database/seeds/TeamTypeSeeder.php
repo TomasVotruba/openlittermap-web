@@ -12,7 +12,7 @@ class TeamTypeSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         DB::table('team_types')->insert([
             'team' => 'Community',

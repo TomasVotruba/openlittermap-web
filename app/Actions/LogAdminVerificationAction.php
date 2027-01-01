@@ -21,7 +21,7 @@ class LogAdminVerificationAction
         array $removedTags,
         int $rewardedAdminXp,
         int $removedUserXp
-    ) {
+    ): void {
         AdminVerificationLog::create([
             'admin_id' => $admin->id,
             'photo_id' => $photo->id,

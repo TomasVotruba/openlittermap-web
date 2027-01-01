@@ -16,7 +16,7 @@ class UpdateStatesTable
      *
      * @return void
      */
-    public function handle (NewStateAdded $event)
+    public function handle (NewStateAdded $event): void
     {
         $country_id = Country::where('country', $event->country)
             ->orWhere('countrynameb', $event->country)

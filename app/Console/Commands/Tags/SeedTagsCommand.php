@@ -12,7 +12,7 @@ class SeedTagsCommand extends Command
 
     protected $description = 'Call the GenerateTagsSeeder command to seed the database with tags';
 
-    public function handle()
+    public function handle(): void
     {
         (new GenerateTagsSeeder)->run();
         (new GenerateBrandsSeeder)->run();

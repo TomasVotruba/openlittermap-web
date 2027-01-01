@@ -30,7 +30,7 @@ class FixMergeLocations extends Command
      *
      * @return int
      */
-    public function handle ()
+    public function handle (): void
     {
         $duplicatedCountries = DB::table('countries')
             ->select('shortcode', DB::raw('COUNT(*) as `count`'))
@@ -116,7 +116,7 @@ class FixMergeLocations extends Command
      *
      * Look at each States -> Cities
      */
-    public function processStatesForCountry (int $countryId, array $countryIds, int $firstCountryId)
+    public function processStatesForCountry (int $countryId, array $countryIds, int $firstCountryId): void
     {
         echo "\n...processing states for country \n";
 
@@ -210,7 +210,7 @@ class FixMergeLocations extends Command
     /**
      * For each State, process Cities
      */
-    public function processCitiesForState (int $stateId, array $countryIds, int $firstCountryId, $firstStateId)
+    public function processCitiesForState (int $stateId, array $countryIds, int $firstCountryId, $firstStateId): void
     {
         echo "\n...processing cities for state \n";
 
@@ -303,7 +303,7 @@ class FixMergeLocations extends Command
      *
      * We can now check each City for the duplicated countryId
      */
-    public function processCitiesForCountry (int $countryId, array $countryIds, int $firstCountryId)
+    public function processCitiesForCountry (int $countryId, array $countryIds, int $firstCountryId): void
     {
         echo "\n...processing cities for country \n";
 
@@ -370,7 +370,7 @@ class FixMergeLocations extends Command
         echo "... finished processing cities for country \n\n";
     }
 
-    public function processPhotosForCountry (int $countryId, int $firstCountryId)
+    public function processPhotosForCountry (int $countryId, int $firstCountryId): void
     {
         echo "\n...processing photos for country \n";
 

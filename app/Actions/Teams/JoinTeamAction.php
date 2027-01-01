@@ -7,7 +7,7 @@ use App\Models\Users\User;
 
 class JoinTeamAction
 {
-    public function run(User $user, Team $team)
+    public function run(User $user, Team $team): void
     {
         $user->teams()->attach($team);
 

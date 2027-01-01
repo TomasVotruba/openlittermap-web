@@ -56,7 +56,7 @@ class UploadPhotoRequest extends FormRequest
         return $this->has('lat') && $this->has('lon') && $this->has('date');
     }
 
-    public function failedValidation(Validator|\Illuminate\Contracts\Validation\Validator $validator)
+    public function failedValidation(Validator|\Illuminate\Contracts\Validation\Validator $validator): void
     {
         $firstMessage = $validator->errors()->first();
         $errorCode = $this->resolveErrorCode($firstMessage);

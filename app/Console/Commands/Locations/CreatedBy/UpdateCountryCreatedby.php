@@ -35,7 +35,7 @@ class UpdateCountryCreatedby extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         $countries = Country::whereNull('created_by')->get();
 

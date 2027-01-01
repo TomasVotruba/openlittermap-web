@@ -35,7 +35,7 @@ class UpdateStatesCreatedby extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         $states = State::whereNull('created_by')->get();
 

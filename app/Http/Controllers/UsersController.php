@@ -94,7 +94,7 @@ class UsersController extends Controller
      * @deprecated Use individual POST /api/settings/privacy/{toggle} endpoints instead.
      *             This bulk endpoint has no response body and no validation.
      */
-    public function togglePrivacy (Request $request)
+    public function togglePrivacy (Request $request): void
     {
         $user = Auth::user();
 
@@ -142,7 +142,7 @@ class UsersController extends Controller
     /**
      * Update the users phone number
      */
-    public function phone (Request $request)
+    public function phone (Request $request): void
     {
         $phoneNumber = $request['phonenumber'];
         $user = Auth::user();

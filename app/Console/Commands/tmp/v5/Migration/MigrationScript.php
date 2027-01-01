@@ -270,7 +270,7 @@ class MigrationScript extends Command
         }
     }
 
-    private function runLocationsMigrationScript () {
+    private function runLocationsMigrationScript (): void {
         $this->info("Running location cleanup...");
 
         $exitCode = Artisan::call('olm:locations:cleanup', [], $this->output);

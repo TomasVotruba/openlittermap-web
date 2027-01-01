@@ -12,7 +12,7 @@ class TweetNewCountry
      *
      * @return void
      */
-    public function handle (NewCountryAdded $event)
+    public function handle (NewCountryAdded $event): void
     {
         if (app()->environment() === 'production')
         {

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class CreateAllTagsSeeder extends Seeder
 {
-    public function run() {
+    public function run(): void {
         $this->call([
             GenerateTagsSeeder::class,
             GenerateBrandsSeeder::class,

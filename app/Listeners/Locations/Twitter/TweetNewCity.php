@@ -12,7 +12,7 @@ class TweetNewCity
      *
      * @return void
      */
-    public function handle (NewCityAdded $event)
+    public function handle (NewCityAdded $event): void
     {
         $link = $this->link($event);
 

@@ -14,7 +14,7 @@ class UpdateCountriesTable
      *
      * @return void
      */
-    public function handle (NewCountryAdded $event)
+    public function handle (NewCountryAdded $event): void
     {
         $country = Country::firstOrCreate([
             'country' => $event->country,

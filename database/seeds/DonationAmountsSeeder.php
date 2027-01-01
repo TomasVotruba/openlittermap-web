@@ -12,7 +12,7 @@ class DonationAmountsSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         DB::table('donates')->insert([
             'amount' => 500,

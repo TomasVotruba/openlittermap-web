@@ -140,7 +140,7 @@ class PointsController extends Controller
         }
 
         $params = $this->prepareParameters($request->validated(), $request);
-        $load = fn () => $summary->points($this->matchingPhotos($params));
+        $load = fn (): array => $summary->points($this->matchingPhotos($params));
         if (! empty($params['username'])) {
             return $load();
         }

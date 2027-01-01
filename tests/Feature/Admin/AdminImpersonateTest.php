@@ -195,7 +195,7 @@ class AdminImpersonateTest extends TestCase
             ->postJson("/api/admin/users/{$this->regularUser->id}/impersonate")
             ->assertOk();
 
-        AdminActionLog::creating(fn () => throw new \RuntimeException('audit log unavailable'));
+        AdminActionLog::creating(fn (): never => throw new \RuntimeException('audit log unavailable'));
 
         $this->postJson('/api/impersonate/stop')->assertStatus(500);
 

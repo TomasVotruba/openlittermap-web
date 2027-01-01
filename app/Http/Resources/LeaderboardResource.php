@@ -10,7 +10,7 @@ class LeaderboardResource extends JsonResource
     {
         return [
             'period' => $request->period ?? 'all_time',
-            'leaders' => collect($this->resource)->map(fn($user, $index) => [
+            'leaders' => collect($this->resource)->map(fn($user, $index): array => [
                 'rank' => $index + 1,
                 'user_id' => $user['user_id'],
                 'display_name' => $user['display_name'],

@@ -108,7 +108,7 @@ class ReviewTagRoundTripTest extends TestCase
         $summary = collect($fresh->summary['tags']);
         $this->assertCount(7, $summary);
         $this->assertFalse($summary->sole('object_id', $object->id)['picked_up']);
-        $this->assertTrue($summary->sole(fn ($tag) => ($tag['brands'][$brand->id] ?? null) === 3)['picked_up']);
+        $this->assertTrue($summary->sole(fn ($tag): bool => ($tag['brands'][$brand->id] ?? null) === 3)['picked_up']);
         $this->assertNull($summary->sole('quantity', 4)['picked_up']);
         $this->assertCount(5, $summary->whereStrict('picked_up', null));
         $this->assertSame($photo->xp, $fresh->xp);

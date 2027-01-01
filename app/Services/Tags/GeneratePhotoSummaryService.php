@@ -157,7 +157,7 @@ class GeneratePhotoSummaryService
         ];
 
         // Remove empty key maps
-        $keyMap = array_filter($keyMap, fn($map) => ! empty($map));
+        $keyMap = array_filter($keyMap, fn($map): bool => ! empty($map));
 
         $summary = [
             'tags' => $tags,

@@ -38,7 +38,7 @@ class GenerateImpactReportController extends Controller
         $report = Cache::remember(
             $cacheKey,
             $cacheTtl,
-            fn () => $this->buildReport($period, $start, $endExclusive)
+            fn (): array => $this->buildReport($period, $start, $endExclusive)
         );
 
         return view('reports.impact', $report);
@@ -183,7 +183,7 @@ class GenerateImpactReportController extends Controller
             ->orderByDesc('total')
             ->limit(10)
             ->pluck('total', 'key')
-            ->mapWithKeys(fn ($total, $key) => [self::formatKey($key) => (int) $total])
+            ->mapWithKeys(fn ($total, $key): array => [self::formatKey($key) => (int) $total])
             ->toArray();
     }
 
@@ -205,7 +205,7 @@ class GenerateImpactReportController extends Controller
             ->orderByDesc('total')
             ->limit(10)
             ->pluck('total', 'key')
-            ->mapWithKeys(fn ($total, $key) => [self::formatKey($key) => (int) $total])
+            ->mapWithKeys(fn ($total, $key): array => [self::formatKey($key) => (int) $total])
             ->toArray();
     }
 

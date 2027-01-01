@@ -110,7 +110,7 @@ class AnnualClustersTest extends TestCase
         $this->assertYear(2027, 0);
         $this->travelTo(now('UTC')->setDate(2027, 1, 1)->setTime(0, 1));
         $event = collect(app(Kernel::class)->resolveConsoleSchedule()->events())
-            ->first(fn ($e) => str_contains($e->command, 'clustering:year --current'));
+            ->first(fn ($e): bool => str_contains($e->command, 'clustering:year --current'));
         $this->assertSame('1 0 1 1 *', $event->expression);
         $this->artisan('clustering:year --current')->assertSuccessful();
         $this->artisan('clustering:year --current')->assertSuccessful();

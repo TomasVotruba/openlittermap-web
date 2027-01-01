@@ -89,7 +89,7 @@ class AchievementEngineTest extends TestCase
         ];
 
         // Bulk insert matching actual schema
-        $data = array_map(fn($a) => array_merge($a, [
+        $data = array_map(fn($a): array => array_merge($a, [
             'metadata' => json_encode(['xp' => $a['threshold'] * 10]),
             'created_at' => now(),
             'updated_at' => now(),
@@ -481,7 +481,7 @@ class AchievementEngineTest extends TestCase
         $newUnlocked = $this->engine->evaluate($user->id);
 
         // Now should unlock 10-threshold
-        $this->assertTrue($newUnlocked->contains(fn($a) =>
+        $this->assertTrue($newUnlocked->contains(fn($a): bool =>
             $a->type === 'objects' && $a->threshold === 10 && $a->tag_id === null
         ));
     }

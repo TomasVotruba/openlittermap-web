@@ -156,29 +156,29 @@ class CreateCSVExport extends DefaultValueBinder implements FromQuery, WithMappi
             ->whereIn('id', $activeCatIds)
             ->orderBy('key')
             ->get()
-            ->map(fn ($cat) => [
+            ->map(fn ($cat): array => [
                 'id' => $cat->id,
                 'key' => $cat->key,
                 'objects' => $cat->litterObjects
-                    ->filter(fn ($obj) => in_array($obj->id, $activeObjMap[$cat->id] ?? []))
-                    ->map(fn ($obj) => ['id' => $obj->id, 'key' => $obj->key])
+                    ->filter(fn ($obj): bool => in_array($obj->id, $activeObjMap[$cat->id] ?? []))
+                    ->map(fn ($obj): array => ['id' => $obj->id, 'key' => $obj->key])
                     ->values()
                     ->toArray(),
             ])
-            ->filter(fn ($cat) => !empty($cat['objects']))
+            ->filter(fn ($cat): bool => !empty($cat['objects']))
             ->values()
             ->toArray();
 
         // Filter materials and types to only those with data; alphabetical by key.
         $this->materials = !empty($activeMaterialIds)
             ? Materials::whereIn('id', $activeMaterialIds)->orderBy('key')->get()
-                ->map(fn ($m) => ['id' => $m->id, 'key' => $m->key])
+                ->map(fn ($m): array => ['id' => $m->id, 'key' => $m->key])
                 ->toArray()
             : [];
 
         $this->types = !empty($activeTypeIds)
             ? LitterObjectType::whereIn('id', $activeTypeIds)->orderBy('key')->get()
-                ->map(fn ($t) => ['id' => $t->id, 'key' => $t->key])
+                ->map(fn ($t): array => ['id' => $t->id, 'key' => $t->key])
                 ->toArray()
             : [];
 
@@ -515,7 +515,7 @@ class CreateCSVExport extends DefaultValueBinder implements FromQuery, WithMappi
         // Brands: single delimited column (only if any exist in export scope)
         if ($this->hasBrands) {
             $result[] = !empty($brandParts)
-                ? implode(';', array_map(fn ($name, $qty) => "{$name}:{$qty}", array_keys($brandParts), array_values($brandParts)))
+                ? implode(';', array_map(fn ($name, $qty): string => "{$name}:{$qty}", array_keys($brandParts), array_values($brandParts)))
                 : null;
         }
 

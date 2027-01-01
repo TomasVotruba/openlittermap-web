@@ -41,7 +41,7 @@ trait MasksStudentIdentity
             ->orderBy('id')
             ->pluck('user_id')
             ->flip()
-            ->map(fn ($index) => 'Student ' . ($index + 1))
+            ->map(fn ($index): string => 'Student ' . ($index + 1))
             ->toArray();
 
         $data = is_array($members) ? $members : $members->toArray();

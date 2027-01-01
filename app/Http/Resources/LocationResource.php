@@ -48,11 +48,11 @@ class LocationResource extends JsonResource
             'updated_at_human' => $this->updatedAtDiffForHumans,
 
             // Relationships
-            'creator' => $this->whenLoaded('creator', fn() => [
+            'creator' => $this->whenLoaded('creator', fn(): array => [
                 'id' => $this->creator->id,
                 'name' => $this->creator->name,
             ]),
-            'last_uploader' => $this->whenLoaded('lastUploader', fn() => [
+            'last_uploader' => $this->whenLoaded('lastUploader', fn(): array => [
                 'id' => $this->lastUploader->id,
                 'name' => $this->lastUploader->name,
             ]),

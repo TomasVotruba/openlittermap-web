@@ -212,7 +212,7 @@ class DailyReportTweet extends Command
             ->orderByDesc('m.tags')
             ->limit($limit)
             ->get(['c.country', 'c.shortcode'])
-            ->map(fn ($row) => ['country' => $row->country, 'shortcode' => $row->shortcode])
+            ->map(fn ($row): array => ['country' => $row->country, 'shortcode' => $row->shortcode])
             ->toArray();
     }
 
@@ -243,7 +243,7 @@ class DailyReportTweet extends Command
             ->orderByDesc('cities.id')
             ->limit($limit)
             ->get(['cities.city', 'countries.shortcode'])
-            ->map(fn ($row) => ['city' => $row->city, 'shortcode' => $row->shortcode])
+            ->map(fn ($row): array => ['city' => $row->city, 'shortcode' => $row->shortcode])
             ->toArray();
     }
 

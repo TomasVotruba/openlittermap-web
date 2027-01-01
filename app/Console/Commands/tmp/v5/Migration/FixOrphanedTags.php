@@ -65,7 +65,7 @@ class FixOrphanedTags extends Command
         $this->log('=== SUMMARY ===');
         $this->table(
             ['Orphan Key', 'Category Filter', 'Expected', 'Actual', 'Match?'],
-            collect($this->results)->map(fn ($r) => [
+            collect($this->results)->map(fn ($r): array => [
                 $r['key'],
                 $r['category_filter'] ?? '—',
                 $r['expected'],
@@ -74,7 +74,7 @@ class FixOrphanedTags extends Command
             ])->toArray()
         );
 
-        $mismatches = collect($this->results)->filter(fn ($r) => $r['expected'] !== $r['actual']);
+        $mismatches = collect($this->results)->filter(fn ($r): bool => $r['expected'] !== $r['actual']);
         if ($mismatches->isNotEmpty()) {
             $this->log("⚠ {$mismatches->count()} mapping(s) had count mismatches — review above.", 'warn');
         }

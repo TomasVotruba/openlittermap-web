@@ -143,7 +143,7 @@ class ClusteringTest extends TestCase
         // Verify global tile key is used
         $globalTileKey = config('clustering.global_tile_key');
         $clusters = DB::table('clusters')->where('zoom', 0)->get();
-        $this->assertTrue($clusters->every(fn($c) => $c->tile_key == $globalTileKey));
+        $this->assertTrue($clusters->every(fn($c): bool => $c->tile_key == $globalTileKey));
     }
 
     #[Test]

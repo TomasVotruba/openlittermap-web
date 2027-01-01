@@ -283,10 +283,10 @@ class AdminQueueTest extends TestCase
                 ->assertJsonPath('photos.data.0.user.id', $this->regularUser->id);
             // Ignore identifier quoting, including Laravel's quoted aggregate alias.
             $queries = collect(DB::getQueryLog())->pluck('query')
-                ->map(fn ($sql) => strtolower(str_replace(['`', '"'], '', $sql)));
-            $this->assertCount(1, $queries->filter(fn ($sql) => str_contains($sql, 'count(*) as aggregate from photos')));
-            $this->assertFalse($queries->contains(fn ($sql) => str_contains($sql, 'count(*) as pending')));
-            $this->assertFalse($queries->contains(fn ($sql) => str_contains($sql, 'as photos_count from users where users.id in')));
+                ->map(fn ($sql): string => strtolower(str_replace(['`', '"'], '', $sql)));
+            $this->assertCount(1, $queries->filter(fn ($sql): bool => str_contains($sql, 'count(*) as aggregate from photos')));
+            $this->assertFalse($queries->contains(fn ($sql): bool => str_contains($sql, 'count(*) as pending')));
+            $this->assertFalse($queries->contains(fn ($sql): bool => str_contains($sql, 'as photos_count from users where users.id in')));
         } finally {
             DB::disableQueryLog();
         }

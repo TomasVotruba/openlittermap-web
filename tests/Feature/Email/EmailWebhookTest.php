@@ -54,7 +54,7 @@ class EmailWebhookTest extends TestCase
             'bounce' => [
                 'bounceType' => $type,
                 'timestamp' => '2026-06-27T09:59:00.000Z',
-                'bouncedRecipients' => array_map(fn ($e) => ['emailAddress' => $e], $emails),
+                'bouncedRecipients' => array_map(fn ($e): array => ['emailAddress' => $e], $emails),
             ],
         ];
     }
@@ -65,7 +65,7 @@ class EmailWebhookTest extends TestCase
             'notificationType' => 'Complaint',
             'complaint' => [
                 'timestamp' => '2026-06-27T09:59:00.000Z',
-                'complainedRecipients' => array_map(fn ($e) => ['emailAddress' => $e], $emails),
+                'complainedRecipients' => array_map(fn ($e): array => ['emailAddress' => $e], $emails),
             ],
         ];
     }
@@ -158,7 +158,7 @@ class EmailWebhookTest extends TestCase
             'SigningCertURL' => 'https://sns.eu-west-1.amazonaws.com/cert.pem',
         ])->assertOk();
 
-        Http::assertSent(fn ($request) => str_contains($request->url(), 'confirm?Token=tok-123'));
+        Http::assertSent(fn ($request): bool => str_contains($request->url(), 'confirm?Token=tok-123'));
         $this->assertDatabaseCount('email_events', 0);
         $this->assertDatabaseCount('email_suppressions', 0);
     }

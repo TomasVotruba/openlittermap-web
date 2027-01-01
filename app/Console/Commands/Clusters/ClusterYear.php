@@ -24,7 +24,7 @@ class ClusterYear extends Command
         $years = $this->option('all') ? range(MapYear::FIRST, MapYear::current()) : [(int) ($year ?? MapYear::current())];
         if ($this->option('compare')) {
             $steps = count($years) * count(config('clustering.zoom_levels.all'));
-            $result = ClusterProgress::audit($this->output, $steps, fn ($progress) => $annual->compare($years, $progress));
+            $result = ClusterProgress::audit($this->output, $steps, fn ($progress): array => $annual->compare($years, $progress));
             $this->line(json_encode($result, JSON_THROW_ON_ERROR));
             return $result['status'] === 'clean' ? self::SUCCESS : self::FAILURE;
         }

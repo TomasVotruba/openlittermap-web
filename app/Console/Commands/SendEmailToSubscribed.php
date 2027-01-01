@@ -86,7 +86,7 @@ class SendEmailToSubscribed extends Command
         }
 
         $this->suppressed = EmailSuppression::query()->pluck('email')
-            ->mapWithKeys(fn ($e) => [EmailAddress::normalize($e) => true])
+            ->mapWithKeys(fn ($e): array => [EmailAddress::normalize($e) => true])
             ->all();
 
         $this->printPreflight($campaign);
@@ -153,7 +153,7 @@ class SendEmailToSubscribed extends Command
     private function streamPass(string $campaign, int $chunk, string $type, $query): Generator
     {
         foreach ($query->lazyById($chunk)->chunk($chunk) as $group) {
-            $normalized = $group->mapWithKeys(fn ($r) => [$r->id => EmailAddress::normalize($r->email)])->all();
+            $normalized = $group->mapWithKeys(fn ($r): array => [$r->id => EmailAddress::normalize($r->email)])->all();
 
             $ledger = EmailSend::query()
                 ->where('campaign', $campaign)

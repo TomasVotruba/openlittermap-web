@@ -20,7 +20,7 @@ class ClusteringService
     {
         $levels = config('clustering.zoom_levels.all');
 
-        return collect($levels)->first(fn ($level) => $level >= round($zoom)) ?? max($levels);
+        return collect($levels)->first(fn ($level): bool => $level >= round($zoom)) ?? max($levels);
     }
 
     /** @return array{float, float, float, float} */
@@ -332,7 +332,7 @@ class ClusteringService
         }
         sort($tileKeys, SORT_NUMERIC);
         $now = now();
-        DB::table('dirty_tiles')->upsert(array_map(fn ($key) => [
+        DB::table('dirty_tiles')->upsert(array_map(fn ($key): array => [
             'tile_key' => $key, 'changed_at' => $now, 'attempts' => 0,
         ], array_unique($tileKeys)), ['tile_key'], ['changed_at']);
     }

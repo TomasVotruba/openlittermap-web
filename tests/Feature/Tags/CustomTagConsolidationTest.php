@@ -58,7 +58,7 @@ class CustomTagConsolidationTest extends TestCase
         // 3 custom_tag extras
         $extras = $photoTag->extraTags;
         $this->assertCount(3, $extras, 'Should have 3 extra tags');
-        $this->assertTrue($extras->every(fn ($e) => $e->tag_type === 'custom_tag'));
+        $this->assertTrue($extras->every(fn ($e): bool => $e->tag_type === 'custom_tag'));
 
         // Verify each custom tag was created
         $keys = $extras->map(fn ($e) => $e->extraTag->key)->sort()->values()->toArray();
@@ -195,7 +195,7 @@ class CustomTagConsolidationTest extends TestCase
 
         $extras = $photoTag->extraTags()->with('extraTag')->get();
         $this->assertCount(2, $extras, 'Should have 2 extra tags');
-        $this->assertTrue($extras->every(fn ($e) => $e->tag_type === 'custom_tag'));
+        $this->assertTrue($extras->every(fn ($e): bool => $e->tag_type === 'custom_tag'));
 
         $keys = $extras->map(fn ($e) => $e->extraTag->key)->sort()->values()->toArray();
         $this->assertEquals(['brand:goodalls', 'object:container'], $keys);

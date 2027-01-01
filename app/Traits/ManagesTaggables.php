@@ -105,7 +105,7 @@ trait ManagesTaggables
      */
     public function attachSizesByKey(array $sizes): void
     {
-        $stateKeys = array_map(fn($size) => 'size_' . $size, $sizes);
+        $stateKeys = array_map(fn($size): string => 'size_' . $size, $sizes);
         $this->attachStatesByKey($stateKeys);
     }
 }

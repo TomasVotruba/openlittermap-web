@@ -28,7 +28,7 @@ return new class extends Migration
                 $linkId = DB::table('category_litter_object')->where($pair)->value('id')
                     ?? DB::table('category_litter_object')->insertGetId($pair + ['created_at' => now(), 'updated_at' => now()]);
 
-                DB::table('category_object_types')->insertOrIgnore($types->map(fn (int $typeId) => [
+                DB::table('category_object_types')->insertOrIgnore($types->map(fn (int $typeId): array => [
                     'category_litter_object_id' => $linkId,
                     'litter_object_type_id' => $typeId,
                 ])->all());

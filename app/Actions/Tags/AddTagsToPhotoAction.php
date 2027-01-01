@@ -252,7 +252,7 @@ class AddTagsToPhotoAction
 
         // Materials as extra tags
         if (! empty($tag['materials'])) {
-            $materialExtras = collect($tag['materials'])->map(fn($m) => [
+            $materialExtras = collect($tag['materials'])->map(fn($m): array => [
                 'id' => is_array($m) ? $m['id'] : $m,
             ])->all();
 
@@ -266,7 +266,7 @@ class AddTagsToPhotoAction
 
         // Brands as extra tags
         if (! empty($tag['brands'])) {
-            $brandExtras = collect($tag['brands'])->map(fn($b) => [
+            $brandExtras = collect($tag['brands'])->map(fn($b): array => [
                 'id' => $b['id'],
                 'quantity' => $b['quantity'] ?? 1,
             ])->all();

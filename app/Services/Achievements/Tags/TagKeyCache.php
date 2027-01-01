@@ -221,7 +221,7 @@ final class TagKeyCache
         if (!$keys) { return []; }
 
         // If every element is numeric (or numeric string) short-circuit
-        if (!array_filter($keys, static fn($k) => !is_numeric($k))) {
+        if (!array_filter($keys, static fn($k): bool => !is_numeric($k))) {
             return array_combine($keys, array_map('intval', $keys));
         }
 

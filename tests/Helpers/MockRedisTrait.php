@@ -40,11 +40,11 @@ trait MockRedisTrait
             ->shouldIgnoreMissing();
 
         /* ---------- Helper to register the same stub under many names ---*/
-        $alias = fn (array $names, callable $impl) =>
+        $alias = fn (array $names, callable $impl): array =>
         array_map(fn ($n) => $this->redisConn->shouldReceive($n)->withAnyArgs()->andReturnUsing($impl)->byDefault(), $names);
 
         /* ---------- Hash reads -----------------------------------------*/
-        $alias(['hGet', 'hget'], fn ($key, $field) =>
+        $alias(['hGet', 'hget'], fn ($key, $field): ?string =>
             isset($this->redisData[$key][$field]) ? (string) $this->redisData[$key][$field] : null
         );
 
@@ -122,7 +122,7 @@ trait MockRedisTrait
         });
 
         /* ---------- Simple‑string helpers ------------------------------*/
-        $alias(['setnx'], fn () => 1);                     // “key was set”
+        $alias(['setnx'], fn (): int => 1);                     // “key was set”
 
         /* ---------- Lua / script helpers -------------------------------*/
         $this->redisConn->shouldReceive('script')->andReturn('fake‑sha')->byDefault();
@@ -166,7 +166,7 @@ trait MockRedisTrait
 
         /* ---------- String reads ---------------------------------------*/
         $alias(['get'],    fn ($key) => $this->redisData[$key] ?? null);
-        $alias(['exists'], fn ()     => 0);
+        $alias(['exists'], fn (): int     => 0);
 
         /* ---------- Simple-string writes ------------------------------*/
         $alias(['set'], function ($key, $value) {

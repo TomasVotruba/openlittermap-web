@@ -63,7 +63,7 @@ class LoginController extends Controller
         $user = Auth::user();
 
         $profileData = $this->buildFullProfileData($user);
-        $profileData['user']['roles'] = $user->roles->map(fn ($role) => ['name' => $role->name])->all();
+        $profileData['user']['roles'] = $user->roles->map(fn ($role): array => ['name' => $role->name])->all();
 
         return response()->json([
             'success' => true,

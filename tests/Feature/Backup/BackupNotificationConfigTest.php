@@ -74,7 +74,7 @@ class BackupNotificationConfigTest extends TestCase
         ];
 
         foreach ($expected as $command => $cron) {
-            $event = $events->first(fn ($event) => str_ends_with($event->command, "'artisan' {$command}"));
+            $event = $events->first(fn ($event): bool => str_ends_with($event->command, "'artisan' {$command}"));
 
             $this->assertNotNull($event, "{$command} is not scheduled");
             $this->assertSame($cron, $event->expression);

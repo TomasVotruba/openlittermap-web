@@ -49,7 +49,7 @@ class TagSummaryService
             ->with('extraTags')
             ->get()
             ->flatMap->extraTags
-            ->filter(fn($tag) => $tag->tag_type === 'custom');
+            ->filter(fn($tag): bool => $tag->tag_type === 'custom');
 
         foreach ($customOnly as $custom) {
             $qty = max(1, (int) $custom->quantity);

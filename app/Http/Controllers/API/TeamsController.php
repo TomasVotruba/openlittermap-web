@@ -43,7 +43,7 @@ class TeamsController extends Controller
         $teams = $user->teams()
             ->withPhotoStats()
             ->get()
-            ->map(fn ($team) => [
+            ->map(fn ($team): array => [
                 'id' => $team->id,
                 'name' => $team->name,
                 'identifier' => $team->identifier,

@@ -46,7 +46,7 @@ class PublicClusters
             return collect();
         }
 
-        return $this->snapshot($level, [], $generation, $year)['cells']->filter(fn ($row) =>
+        return $this->snapshot($level, [], $generation, $year)['cells']->filter(fn ($row): bool =>
             $row->lat >= $south && $row->lat <= $north && ($west > $east
                 ? $row->lon >= $west || $row->lon <= $east
                 : $row->lon >= $west && $row->lon <= $east)

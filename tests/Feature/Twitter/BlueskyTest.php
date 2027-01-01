@@ -63,11 +63,11 @@ class BlueskyTest extends TestCase
 
         Bluesky::post('Hello Bluesky');
 
-        Http::assertSent(fn ($r) => str_contains($r->url(), 'createSession')
+        Http::assertSent(fn ($r): bool => str_contains($r->url(), 'createSession')
             && $r['identifier'] === 'olmbot.bsky.social'
             && $r['password'] === 'app-pass');
 
-        Http::assertSent(fn ($r) => str_contains($r->url(), 'createRecord')
+        Http::assertSent(fn ($r): bool => str_contains($r->url(), 'createRecord')
             && $r['repo'] === 'did:plc:abc'
             && $r['collection'] === 'app.bsky.feed.post'
             && $r['record']['text'] === 'Hello Bluesky'
@@ -150,7 +150,7 @@ class BlueskyTest extends TestCase
 
         @unlink($path);
 
-        Http::assertSent(fn ($r) => str_contains($r->url(), 'uploadBlob'));
+        Http::assertSent(fn ($r): bool => str_contains($r->url(), 'uploadBlob'));
         Http::assertSent(function ($r) {
             if (! str_contains($r->url(), 'createRecord')) {
                 return false;

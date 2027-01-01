@@ -80,7 +80,7 @@ class QuickTagsController extends Controller
         }
 
         // Find dominant brand (>50%) for each CLO + type combo
-        $cloTypeKeys = $rows->map(fn ($r) => $r->clo_id . ':' . ($r->type_id ?? 'null'))->toArray();
+        $cloTypeKeys = $rows->map(fn ($r): string => $r->clo_id . ':' . ($r->type_id ?? 'null'))->toArray();
 
         $brandRows = DB::table('photo_tag_extra_tags as ptet')
             ->join('photo_tags as pt', 'pt.id', '=', 'ptet.photo_tag_id')
@@ -102,8 +102,8 @@ class QuickTagsController extends Controller
 
         // Build lookup: "clo_id:type_id" → best brand (only if >50%)
         $brandLookup = [];
-        $groupTotals = $rows->keyBy(fn ($r) => $r->clo_id . ':' . ($r->type_id ?? 'null'))
-            ->map(fn ($r) => (int) $r->total);
+        $groupTotals = $rows->keyBy(fn ($r): string => $r->clo_id . ':' . ($r->type_id ?? 'null'))
+            ->map(fn ($r): int => (int) $r->total);
 
         foreach ($brandRows as $br) {
             $key = $br->clo_id . ':' . ($br->type_id ?? 'null');

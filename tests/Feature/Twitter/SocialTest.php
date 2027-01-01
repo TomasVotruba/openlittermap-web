@@ -66,7 +66,7 @@ class SocialTest extends TestCase
 
         Social::text('Hello world');
 
-        Http::assertSent(fn ($r) => str_contains($r->url(), 'createRecord')
+        Http::assertSent(fn ($r): bool => str_contains($r->url(), 'createRecord')
             && $r['record']['text'] === 'Hello world');
     }
 }

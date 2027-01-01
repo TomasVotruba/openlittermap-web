@@ -14,13 +14,13 @@ return new class extends Migration
         /* ------------------------------------------------------------------
          |  0. Fast introspection helpers
          * ------------------------------------------------------------------*/
-        $hasPk = fn () => (int) DB::table('information_schema.statistics')
+        $hasPk = fn (): bool => (int) DB::table('information_schema.statistics')
             ->where('table_schema', DB::raw('DATABASE()'))
             ->where('table_name',   'clusters')
             ->where('index_name',   'PRIMARY')
             ->count() > 0;
 
-        $hasUkCluster = fn () => (int) DB::table('information_schema.statistics')
+        $hasUkCluster = fn (): bool => (int) DB::table('information_schema.statistics')
             ->where('table_schema', DB::raw('DATABASE()'))
             ->where('table_name',   'clusters')
             ->where('index_name',   'uk_cluster')

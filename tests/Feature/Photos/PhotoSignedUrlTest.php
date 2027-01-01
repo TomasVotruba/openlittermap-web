@@ -17,7 +17,7 @@ class PhotoSignedUrlTest extends TestCase
     protected function tearDown(): void
     {
         if ($this->app) {
-            $this->app->detectEnvironment(fn () => 'testing');
+            $this->app->detectEnvironment(fn (): string => 'testing');
         }
         parent::tearDown();
     }
@@ -160,7 +160,7 @@ class PhotoSignedUrlTest extends TestCase
     public function it_returns_503_when_signed_url_generation_fails()
     {
         // Force production environment so signed URL path is used
-        app()->detectEnvironment(fn () => 'production');
+        app()->detectEnvironment(fn (): string => 'production');
 
         $photo = Photo::factory()->create([
             'is_public' => true,

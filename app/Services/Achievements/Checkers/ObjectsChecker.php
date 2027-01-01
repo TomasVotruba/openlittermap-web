@@ -40,7 +40,7 @@ class ObjectsChecker extends AchievementChecker
         }
 
         // Filter to only objects with counts > 0
-        $activeObjects = array_filter($objects, fn($count) => $count > 0);
+        $activeObjects = array_filter($objects, fn($count): bool => $count > 0);
         if (empty($activeObjects)) {
             return $toUnlock;
         }
@@ -102,7 +102,7 @@ class ObjectsChecker extends AchievementChecker
 
         // Sort each group by threshold for early exit optimization
         foreach ($index as &$group) {
-            usort($group, fn($a, $b) => $a['threshold'] <=> $b['threshold']);
+            usort($group, fn($a, $b): int => $a['threshold'] <=> $b['threshold']);
         }
 
         return $index;

@@ -64,7 +64,7 @@ abstract class OptimizedTagBasedChecker extends AchievementChecker
         }
 
         // Filter to only items with counts > 0
-        $activeItems = array_filter($items, fn($count) => $count > 0);
+        $activeItems = array_filter($items, fn($count): bool => $count > 0);
         if (empty($activeItems)) {
             return $toUnlock;
         }
@@ -115,7 +115,7 @@ abstract class OptimizedTagBasedChecker extends AchievementChecker
 
         // Sort each group by threshold
         foreach ($index as &$group) {
-            usort($group, fn($a, $b) => $a['threshold'] <=> $b['threshold']);
+            usort($group, fn($a, $b): int => $a['threshold'] <=> $b['threshold']);
         }
 
         return $index;

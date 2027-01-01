@@ -48,7 +48,7 @@ class RegenerateSummaries extends Command
 
         // --photo-ids and --from-file: small sets, load into memory
         if ($ids = $this->option('photo-ids')) {
-            $photoIds = collect(explode(',', $ids))->map(fn ($id) => (int) trim($id))->filter();
+            $photoIds = collect(explode(',', $ids))->map(fn ($id): int => (int) trim($id))->filter();
             $this->log("Source: --photo-ids ({$photoIds->count()} photos)");
 
             return $this->processCollection($photoIds, $batchSize, $summaryService, $dryRun);
@@ -61,7 +61,7 @@ class RegenerateSummaries extends Command
                 return 1;
             }
             $photoIds = collect(file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES))
-                ->map(fn ($id) => (int) trim($id))
+                ->map(fn ($id): int => (int) trim($id))
                 ->filter();
             $this->log("Source: --from-file ({$photoIds->count()} photos)");
 

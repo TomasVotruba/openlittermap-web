@@ -18,7 +18,7 @@ class ParticipantController extends Controller
             ->orderBy('slot_number')
             ->withCount('photos')
             ->get()
-            ->map(fn (Participant $p) => [
+            ->map(fn (Participant $p): array => [
                 'id' => $p->id,
                 'slot_number' => $p->slot_number,
                 'display_name' => $p->display_name,

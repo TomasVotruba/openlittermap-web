@@ -499,7 +499,7 @@ class AdminUsersTest extends TestCase
 
         $everyone = User::query()->count();
         $containingZero = User::query()->get()
-            ->filter(fn (User $user) => str_contains($user->name.$user->username.$user->email, '0'))
+            ->filter(fn (User $user): bool => str_contains($user->name.$user->username.$user->email, '0'))
             ->pluck('id')->all();
 
         $this->assertEqualsCanonicalizing($containingZero, $this->listedIds('search=0&per_page=100'));

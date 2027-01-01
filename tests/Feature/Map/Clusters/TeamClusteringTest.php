@@ -60,7 +60,7 @@ class TeamClusteringTest extends TestCase
             ->get();
 
         $this->assertGreaterThan(0, $clusters->count());
-        $this->assertTrue($clusters->every(fn($c) => $c->team_id == $this->team->id));
+        $this->assertTrue($clusters->every(fn($c): bool => $c->team_id == $this->team->id));
     }
 
     #[Test]

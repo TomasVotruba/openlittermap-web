@@ -9,7 +9,7 @@ class TagsResource extends JsonResource
     public function toArray($request): array
     {
         return [
-            'items' => collect($this['items'])->map(fn($item) => [
+            'items' => collect($this['items'])->map(fn($item): array => [
                 'id' => $item['id'],
                 'name' => $item['name'],
                 'count' => $item['count'],

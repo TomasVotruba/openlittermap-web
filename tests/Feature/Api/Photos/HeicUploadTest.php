@@ -517,7 +517,7 @@ class HeicUploadTest extends TestCase
 
         // heif-convert must run exactly once for the whole upload (full + bbox).
         Process::assertRanTimes(
-            fn ($process) => ($process->command[0] ?? null) === 'heif-convert',
+            fn ($process): bool => ($process->command[0] ?? null) === 'heif-convert',
             1
         );
     }

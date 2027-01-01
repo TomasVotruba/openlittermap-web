@@ -19,7 +19,7 @@ class ListTeamLeaderboardsAction
             ->orderByDesc('total_tags')
             ->paginate($perPage);
 
-        $paginator->getCollection()->transform(fn ($team) => [
+        $paginator->getCollection()->transform(fn ($team): array => [
             'id' => $team->id,
             'name' => $team->name,
             'type_name' => $team->type_name,

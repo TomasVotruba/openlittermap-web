@@ -18,6 +18,6 @@ final class ApprovePageRequest extends AdminReviewRequest
     public function revisions(): array
     {
         return collect($this->validated('photos'))
-            ->mapWithKeys(fn ($photo) => [(int) $photo['id'] => $photo['revision']])->all();
+            ->mapWithKeys(fn ($photo): array => [(int) $photo['id'] => $photo['revision']])->all();
     }
 }

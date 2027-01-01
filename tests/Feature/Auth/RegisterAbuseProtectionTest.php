@@ -118,7 +118,7 @@ class RegisterAbuseProtectionTest extends TestCase
 
     public function test_signup_returns_503_when_google_cannot_be_reached(): void
     {
-        Http::fake(fn () => throw new ConnectionException('timed out'));
+        Http::fake(fn (): never => throw new ConnectionException('timed out'));
 
         $this->postJson('/api/auth/register', $this->validPayload(['g-recaptcha-response' => 'token']))
             ->assertStatus(503)
@@ -157,7 +157,7 @@ class RegisterAbuseProtectionTest extends TestCase
 
     public static function signupRoutes(): array
     {
-        return array_map(fn ($route) => [$route], self::ROUTES);
+        return array_map(fn ($route): array => [$route], self::ROUTES);
     }
 
     #[DataProvider('signupRoutes')]
@@ -172,7 +172,7 @@ class RegisterAbuseProtectionTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'test@example.com']);
 
         Http::assertSentCount(1);
-        Http::assertSent(fn ($request) => $request->url() === RecaptchaVerifier::VERIFY_URL
+        Http::assertSent(fn ($request): bool => $request->url() === RecaptchaVerifier::VERIFY_URL
             && $request->data() === ['secret' => 'test-secret', 'response' => 'good-token']);
     }
 

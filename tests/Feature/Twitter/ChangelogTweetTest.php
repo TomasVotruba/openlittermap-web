@@ -304,7 +304,7 @@ class ChangelogTweetTest extends TestCase
 
         $this->command->fetchMobileChangelog($date);
 
-        Http::assertSent(fn ($request) => $request->url()
+        Http::assertSent(fn ($request): bool => $request->url()
             === "https://raw.githubusercontent.com/OpenLitterMap/react-native/openlittermap/v7/readme/changelog/{$date}.md");
     }
 
@@ -429,7 +429,7 @@ class ChangelogTweetTest extends TestCase
 
     public function test_mobile_fetch_exception_is_swallowed(): void
     {
-        Http::fake(['raw.githubusercontent.com/*' => fn () => throw new ConnectionException('timeout')]);
+        Http::fake(['raw.githubusercontent.com/*' => fn (): never => throw new ConnectionException('timeout')]);
 
         // No exception bubbles up; web-only fallback.
         $this->assertSame('', $this->command->mobilePublicBlock('2099-01-18'));

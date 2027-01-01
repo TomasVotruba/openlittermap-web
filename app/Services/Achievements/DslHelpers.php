@@ -16,7 +16,7 @@ final class DslHelpers
         // ≥ of object ‘o’ in the CURRENT photo
         $el->register(
             'hasObject',
-            static fn () => '',
+            static fn (): string => '',
             static fn ($v, string $o, int $q = 1): bool =>
                 ($v['stats']->localObjects[$o] ?? 0) >= $q
         );
@@ -29,7 +29,7 @@ final class DslHelpers
         // the engine has ADDED localObjects to that when Stats is built)
         $el->register(
             'objectQty',
-            static fn () => '',
+            static fn (): string => '',
             static fn ($v, string $o): int =>
             (int) ($v['stats']->cumulativeObjects[$o] ?? 0)
         );
@@ -40,13 +40,13 @@ final class DslHelpers
 
         $el->register(
             'isWeekend',
-            static fn () => '',
+            static fn (): string => '',
             static fn ($v): bool => \in_array($v['stats']->dow, [0, 6], true)
         );
 
         $el->register(
             'timeOfDay',
-            static fn () => '',
+            static fn (): string => '',
             static fn ($v): string => $v['stats']->tod
         );
 
@@ -57,7 +57,7 @@ final class DslHelpers
         // current streak (shortcut)
         $el->register(
             'streak',
-            static fn () => '',
+            static fn (): string => '',
             static fn ($v): int => $v['stats']->currentStreak
         );
 
@@ -65,7 +65,7 @@ final class DslHelpers
         // (needs photo.country_id to be set by caller)
         $el->register(
             'isFirstInCountry',
-            fn () => '',
+            fn (): string => '',
             fn ($v): bool => (
                 $v['photo']->country_id &&
                 $v['redis']->setnx("first:country:{$v['photo']->country_id}", $v['user']->id)
@@ -80,7 +80,7 @@ final class DslHelpers
             'statCount',
 
             /* compile-time: inject PHP code that calls our helper */
-            static fn ($dim) =>
+            static fn ($dim): string =>
             sprintf('\\%s::statCountHelper($stats, %s)',
                 self::class,
                 var_export($dim, true)          // quote the dimension
@@ -98,7 +98,7 @@ final class DslHelpers
             'statCountById',
 
             // compile-time
-            static fn ($dim, $id) =>
+            static fn ($dim, $id): string =>
             sprintf('\\%s::countById($stats, $redis, %s, %d)',
                 self::class, var_export($dim,true), $id),
 

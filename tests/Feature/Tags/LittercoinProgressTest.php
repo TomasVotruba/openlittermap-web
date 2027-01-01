@@ -99,7 +99,7 @@ class LittercoinProgressTest extends TestCase
     {
         $key = RedisKeys::stats(RedisKeys::user($this->owner->id));
         Redis::hset($key, 'littercoin_progress', 99);
-        Littercoin::creating(fn () => throw new \RuntimeException('Coin write failed'));
+        Littercoin::creating(fn (): never => throw new \RuntimeException('Coin write failed'));
         $event = new TagsVerifiedByAdmin($this->photo->id, $this->owner->id, $this->photo->country_id, null, rewardEligible: true);
 
         $this->expectExceptionMessage('Coin write failed');
@@ -113,7 +113,7 @@ class LittercoinProgressTest extends TestCase
     public function test_retry_after_a_failed_coin_write_still_awards_when_another_contribution_arrived(): void
     {
         Event::fake([LittercoinMined::class]);
-        $event = fn (Photo $photo) => new TagsVerifiedByAdmin($photo->id, $this->owner->id, $photo->country_id, null, rewardEligible: true);
+        $event = fn (Photo $photo): TagsVerifiedByAdmin => new TagsVerifiedByAdmin($photo->id, $this->owner->id, $photo->country_id, null, rewardEligible: true);
         $other = $event(Photo::factory()->create(['user_id' => $this->owner->id]));
         $listener = new RewardLittercoin();
         Redis::hset(RedisKeys::stats(RedisKeys::user($this->owner->id)), 'littercoin_progress', 99);

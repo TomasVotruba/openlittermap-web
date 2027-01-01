@@ -126,7 +126,7 @@ class WorldClusterConcurrencyTest extends TestCase
                 $this->assertEquals(1205, $error->errorInfo[1]);
             }
             $child->start();
-            $this->assertTrue($child->waitUntil(fn ($type, $buffer) => str_contains($buffer, 'withdrawing')), $child->getErrorOutput());
+            $this->assertTrue($child->waitUntil(fn ($type, $buffer): bool => str_contains($buffer, 'withdrawing')), $child->getErrorOutput());
         });
 
         try {

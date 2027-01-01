@@ -35,7 +35,7 @@ class CategoriesChecker extends AchievementChecker
         }
 
         // Filter to only categories with counts > 0
-        $activeCategories = array_filter($categories, fn($count) => $count > 0);
+        $activeCategories = array_filter($categories, fn($count): bool => $count > 0);
         if (empty($activeCategories)) {
             return $toUnlock;
         }
@@ -86,7 +86,7 @@ class CategoriesChecker extends AchievementChecker
 
         // Sort each group by threshold
         foreach ($index as &$group) {
-            usort($group, fn($a, $b) => $a['threshold'] <=> $b['threshold']);
+            usort($group, fn($a, $b): int => $a['threshold'] <=> $b['threshold']);
         }
 
         return $index;

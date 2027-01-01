@@ -55,7 +55,7 @@ class MapSummary
         $tiles = $global ? [] : $cells->pluck('tile_key')->unique()->sort()->values()->all();
         $grid = $this->grid->summaryGrid($level);
         $scope = $grid['scope'].":year:$year".($tiles ? ':'.md5(implode(',', $tiles)) : '');
-        $index = PublicMapCache::summary($scope, fn () => $this->index($grid, $tiles, $year), generation: $generation);
+        $index = PublicMapCache::summary($scope, fn (): array => $this->index($grid, $tiles, $year), generation: $generation);
 
         $selected = [];
         foreach ($cells as $cell) {

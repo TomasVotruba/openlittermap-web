@@ -930,7 +930,7 @@ class TeamPhotosTest extends TestCase
         ])->assertOk()->assertJsonPath('success', true);
 
         $this->assertDatabaseMissing('photos', ['id' => $photo->id]);
-        Queue::assertPushed(DeletePhotoFiles::class, fn ($job) => $job->filename === $photo->filename);
+        Queue::assertPushed(DeletePhotoFiles::class, fn ($job): bool => $job->filename === $photo->filename);
     }
 
     public function test_teacher_can_delete_team_photo()

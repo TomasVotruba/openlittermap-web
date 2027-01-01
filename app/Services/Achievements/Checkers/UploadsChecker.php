@@ -18,7 +18,7 @@ class UploadsChecker extends AchievementChecker
 
         // Pre-filter and sort achievements
         $uploadAchievements = $definitions
-            ->filter(fn($a) => $a->type === 'uploads' && $a->tag_id === null && !isset($unlockedMap[$a->id]))
+            ->filter(fn($a): bool => $a->type === 'uploads' && $a->tag_id === null && !isset($unlockedMap[$a->id]))
             ->sortBy('threshold')
             ->values();
 

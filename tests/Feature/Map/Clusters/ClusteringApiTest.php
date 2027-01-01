@@ -130,8 +130,8 @@ class ClusteringApiTest extends TestCase
 
         // Verify we got clusters from both sides of dateline
         $longitudes = array_map(fn($f) => $f['geometry']['coordinates'][0], $data['features']);
-        $hasWest = count(array_filter($longitudes, fn($lon) => $lon > 160)) > 0;
-        $hasEast = count(array_filter($longitudes, fn($lon) => $lon < -160)) > 0;
+        $hasWest = count(array_filter($longitudes, fn($lon): bool => $lon > 160)) > 0;
+        $hasEast = count(array_filter($longitudes, fn($lon): bool => $lon < -160)) > 0;
 
         $this->assertTrue($hasWest || $hasEast, 'Should have clusters from at least one side of dateline');
     }

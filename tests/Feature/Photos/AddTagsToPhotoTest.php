@@ -246,7 +246,7 @@ class AddTagsToPhotoTest extends TestCase
 
         Event::assertDispatched(
             TagsVerifiedByAdmin::class,
-            fn (TagsVerifiedByAdmin $e) => $e->photo_id === $photo->id
+            fn (TagsVerifiedByAdmin $e): bool => $e->photo_id === $photo->id
         );
     }
 

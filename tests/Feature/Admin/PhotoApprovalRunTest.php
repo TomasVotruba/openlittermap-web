@@ -85,7 +85,7 @@ class PhotoApprovalRunTest extends TestCase
             DB::table('photos')->insert($chunk);
         }
         foreach (Photo::where('user_id', $this->owner->id)->pluck('id')->chunk(500) as $ids) {
-            DB::table('photo_tags')->insert($ids->map(fn ($id) => [
+            DB::table('photo_tags')->insert($ids->map(fn ($id): array => [
                 'photo_id' => $id, 'category_litter_object_id' => $clo, 'category_id' => $category->id,
                 'litter_object_id' => $object->id, 'quantity' => 3, 'picked_up' => true,
             ])->all());
@@ -99,7 +99,7 @@ class PhotoApprovalRunTest extends TestCase
         $filters = ['user_id' => $this->owner->id, 'country_id' => $this->photo->country_id];
         $rows = $this->getJson('/api/admin/photos?'.http_build_query($filters))->assertOk()->json('photos.data');
 
-        return $filters + ['photos' => array_map(fn ($row) => [
+        return $filters + ['photos' => array_map(fn ($row): array => [
             'id' => $row['id'], 'revision' => $row['page_revision'],
         ], $rows)];
     }
@@ -393,7 +393,7 @@ class PhotoApprovalRunTest extends TestCase
         $this->confirm($id);
         $this->owner->refresh()->update(['verification_required' => true]);
         (new SendPhotoApprovalEmail($id))->handle();
-        Mail::assertSent(PhotoApprovalsCompleted::class, fn ($mail) => ! $mail->newlyTrusted);
+        Mail::assertSent(PhotoApprovalsCompleted::class, fn ($mail): bool => ! $mail->newlyTrusted);
     }
 
     #[TestWith(['Info@OpenLitterMap.com', 'info@openlittermap.com'])]
@@ -493,7 +493,7 @@ class PhotoApprovalRunTest extends TestCase
         $this->assertTrue($this->owner->fresh()->verification_required);
         $this->assertEquals(117, $this->admin->fresh()->xp);
         Mail::assertSentCount(1);
-        Mail::assertSent(PhotoApprovalsCompleted::class, fn ($mail) => $mail->approved === 100 && ! $mail->newlyTrusted);
+        Mail::assertSent(PhotoApprovalsCompleted::class, fn ($mail): bool => $mail->approved === 100 && ! $mail->newlyTrusted);
     }
 
     public function test_superseded_preview_and_stale_selected_photo_cannot_be_confirmed(): void
@@ -554,7 +554,7 @@ class PhotoApprovalRunTest extends TestCase
             $this->assertDatabaseHas('dirty_tiles', ['tile_key' => $tile, 'attempts' => 0]);
         }
         \Illuminate\Support\Facades\Queue::assertNotPushed(\Illuminate\Events\CallQueuedListener::class,
-            fn ($job) => $job->class === \App\Listeners\Littercoin\RewardLittercoin::class);
+            fn ($job): bool => $job->class === \App\Listeners\Littercoin\RewardLittercoin::class);
     }
 
     public function test_admin_approval_of_a_public_photo_marks_no_tile(): void
@@ -575,7 +575,7 @@ class PhotoApprovalRunTest extends TestCase
         DB::enableQueryLog();
         try {
             $this->confirm($id);
-            $updates = collect(DB::getQueryLog())->pluck('query')->filter(fn ($query) =>
+            $updates = collect(DB::getQueryLog())->pluck('query')->filter(fn ($query): bool =>
                 str_starts_with($query, 'update `photos`') && str_contains($query, 'verified')
             );
             $this->assertCount(1, $updates);

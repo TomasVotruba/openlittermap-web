@@ -24,7 +24,7 @@ class PointsStatsController extends Controller
         $validated = $request->validated();
 
         $stats = empty($validated['username'])
-            ? PublicMapCache::remember($request, $this->buildCacheKey($validated), fn () => $this->statsService->getStats($validated))
+            ? PublicMapCache::remember($request, $this->buildCacheKey($validated), fn (): array => $this->statsService->getStats($validated))
             : $this->statsService->getStats($validated);
 
         return [

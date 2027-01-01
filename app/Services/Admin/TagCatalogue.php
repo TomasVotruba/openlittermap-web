@@ -18,7 +18,7 @@ final class TagCatalogue
         $moves = DB::table('tag_category_moves as m')
             ->leftJoin('category_litter_object as c', 'c.id', '=', 'm.destination_clo_id')
             ->select('m.*', 'c.category_id as target_category', 'c.litter_object_id as target_object')
-            ->get()->keyBy(fn ($entry) => $entry->litter_object_id.':'.$entry->category_id);
+            ->get()->keyBy(fn ($entry): string => $entry->litter_object_id.':'.$entry->category_id);
         $allowed = DB::table('category_object_types')->get()->groupBy('category_litter_object_id');
         $links = [];
         foreach (DB::table('category_litter_object')->get() as $link) {

@@ -283,7 +283,7 @@ class MigrateTag extends Command
                 ->where('tag_type', 'material')->where('tag_type_id', $materialId))
             ->pluck('id');
         $now = now();
-        DB::table('photo_tag_extra_tags')->insert($ids->map(fn (int $id) => [
+        DB::table('photo_tag_extra_tags')->insert($ids->map(fn (int $id): array => [
             'photo_tag_id' => $id, 'tag_type' => 'material', 'tag_type_id' => $materialId,
             'quantity' => 1, 'created_at' => $now, 'updated_at' => $now,
         ])->all());

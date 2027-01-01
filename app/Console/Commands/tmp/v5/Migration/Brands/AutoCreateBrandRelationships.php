@@ -156,8 +156,8 @@ class AutoCreateBrandRelationships extends Command
             }
 
             // Show statistics
-            $singleObjectRels = array_filter($relationshipsToCreate, fn($r) => $r['reason'] === 'single_object');
-            $thresholdRels = array_filter($relationshipsToCreate, fn($r) => $r['reason'] === 'above_threshold');
+            $singleObjectRels = array_filter($relationshipsToCreate, fn($r): bool => $r['reason'] === 'single_object');
+            $thresholdRels = array_filter($relationshipsToCreate, fn($r): bool => $r['reason'] === 'above_threshold');
 
             $this->table(
                 ['Metric', 'Value'],
@@ -555,7 +555,7 @@ class AutoCreateBrandRelationships extends Command
             $this->info('Relationships created by category:');
             $this->table(
                 ['Category', 'Count'],
-                array_map(fn($cat, $count) => [$cat, number_format($count)],
+                array_map(fn($cat, $count): array => [$cat, number_format($count)],
                     array_keys($this->stats['by_category']),
                     array_values($this->stats['by_category']))
             );

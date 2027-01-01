@@ -40,7 +40,7 @@ final class MigrateApprovedTags extends Command
             }
 
             $rows = collect($catalogue->inventory()['rows']);
-            [$ready, $skipped] = $rows->partition(fn (array $row) => $row['status'] === 'ready');
+            [$ready, $skipped] = $rows->partition(fn (array $row): bool => $row['status'] === 'ready');
             foreach ($skipped as $row) {
                 $this->warn("Skipping {$row['old']} ({$row['status']}) — {$row['reason']}");
             }
@@ -62,7 +62,7 @@ final class MigrateApprovedTags extends Command
             }
 
             $this->table(['Source', 'Destination', 'Type', 'Material', 'Records', 'Items', 'XP/item change'],
-                $plan->map(fn (array $row) => [
+                $plan->map(fn (array $row): array => [
                     implode(',', array_column($row['categories'], 'category')).'/'.$row['old'],
                     ($row['destination_category'] ? $row['destination_category'].'/' : '').$row['new'],
                     $row['type'], $row['material'], $row['records'], $row['items'], $row['xp_delta'],

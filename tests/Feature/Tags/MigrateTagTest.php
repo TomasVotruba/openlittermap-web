@@ -292,7 +292,7 @@ class MigrateTagTest extends TestCase
     public function test_apply_preserves_observations_extras_totals_and_existing_new_tags(): void
     {
         $photo = Photo::factory()->create(['verified' => 0, 'is_public' => false, 'team_approved_at' => '2020-01-01 00:00:00']);
-        $tags = collect([true, false, null])->map(fn ($status) => $this->observation($photo, ['picked_up' => $status]));
+        $tags = collect([true, false, null])->map(fn ($status): PhotoTag => $this->observation($photo, ['picked_up' => $status]));
         $tag = $tags->first();
         $tag->attachExtraTags([['id' => BrandList::factory()->create()->id, 'quantity' => 3]], 'brand');
         $tag->attachExtraTags([['id' => Materials::factory()->create()->id]], 'material');
@@ -310,7 +310,7 @@ class MigrateTagTest extends TestCase
         $totals = $photo->summary['totals'];
         $xp = $photo->xp;
         $userXp = $photo->user->xp;
-        $metricTotals = DB::table('metrics')->get()->map(fn ($r) => [$r->tags, $r->litter, $r->xp, $r->uploads])->all();
+        $metricTotals = DB::table('metrics')->get()->map(fn ($r): array => [$r->tags, $r->litter, $r->xp, $r->uploads])->all();
         $this->artisan('olm:migrate-tag', ['old' => 'plasticBags', 'new' => 'plastic_bag', '--apply' => true])
             ->expectsOutput('Photo-tag records migrated this run: 3')
             ->expectsOutput('Total quantity migrated this run: 6')
@@ -333,7 +333,7 @@ class MigrateTagTest extends TestCase
         $this->assertSame($totals, $photo->summary['totals']);
         $this->assertEquals($xp, $photo->xp);
         $this->assertEquals($userXp, $photo->user->fresh()->xp);
-        $this->assertEquals($metricTotals, DB::table('metrics')->get()->map(fn ($r) => [$r->tags, $r->litter, $r->xp, $r->uploads])->all());
+        $this->assertEquals($metricTotals, DB::table('metrics')->get()->map(fn ($r): array => [$r->tags, $r->litter, $r->xp, $r->uploads])->all());
         $this->assertEquals(0, $photo->verified->value);
         $this->assertFalse($photo->is_public);
         $this->assertEquals('2020-01-01 00:00:00', $photo->team_approved_at->format('Y-m-d H:i:s'));

@@ -45,7 +45,7 @@ class MigrateTagResumeTest extends TestCase
             app(MetricsService::class)->processPhoto($photo);
         }
         $xp = DB::table('users')->where('id', $first->user_id)->value('xp');
-        $totals = DB::table('metrics')->get()->map(fn ($r) => [$r->uploads, $r->litter, $r->xp])->all();
+        $totals = DB::table('metrics')->get()->map(fn ($r): array => [$r->uploads, $r->litter, $r->xp])->all();
         $calls = 0;
         $mock = Mockery::mock(GeneratePhotoSummaryService::class);
         $mock->shouldReceive('run')->andReturnUsing(function ($photo) use (&$calls, $summaries) {
@@ -97,6 +97,6 @@ class MigrateTagResumeTest extends TestCase
         $this->assertEquals(402, Redis::hget(RedisKeys::user($first->user_id).':tags', 'obj:'.$new->id));
         $this->assertEquals(0, Redis::hget(RedisKeys::user($first->user_id).':tags', 'obj:'.$old->id));
         $this->assertEquals($xp, DB::table('users')->where('id', $first->user_id)->value('xp'));
-        $this->assertEquals($totals, DB::table('metrics')->get()->map(fn ($r) => [$r->uploads, $r->litter, $r->xp])->all());
+        $this->assertEquals($totals, DB::table('metrics')->get()->map(fn ($r): array => [$r->uploads, $r->litter, $r->xp])->all());
     }
 }

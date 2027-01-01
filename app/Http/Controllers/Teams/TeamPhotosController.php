@@ -283,7 +283,7 @@ class TeamPhotosController extends Controller
                 ->orderBy('id')
                 ->pluck('user_id')
                 ->flip()
-                ->map(fn ($index) => 'Student ' . ($index + 1))
+                ->map(fn ($index): string => 'Student ' . ($index + 1))
                 ->toArray();
             $pseudonyms = $memberOrder;
         }
@@ -653,7 +653,7 @@ class TeamPhotosController extends Controller
             ->orderBy('id')
             ->pluck('user_id')
             ->flip()
-            ->map(fn ($index) => 'Student ' . ($index + 1))
+            ->map(fn ($index): string => 'Student ' . ($index + 1))
             ->toArray();
 
         foreach ($photos as $photo) {

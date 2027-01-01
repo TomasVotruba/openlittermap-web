@@ -49,7 +49,7 @@ class LocationAnalysisCommand extends Command
         if (empty($dupCountriesByName)) {
             $this->info('  None ✓');
         } else {
-            $rows = array_map(fn($d) => [$d->country, $d->cnt, $d->ids, number_format($d->total_photos)], $dupCountriesByName);
+            $rows = array_map(fn($d): array => [$d->country, $d->cnt, $d->ids, number_format($d->total_photos)], $dupCountriesByName);
             $this->table(['Country Name', 'Duplicates', 'IDs', 'Photos Affected'], $rows);
         }
 
@@ -73,7 +73,7 @@ class LocationAnalysisCommand extends Command
         if (empty($dupCountriesByCode)) {
             $this->info('  None ✓');
         } else {
-            $rows = array_map(fn($d) => [$d->shortcode, $d->cnt, $d->entries, number_format($d->total_photos)], $dupCountriesByCode);
+            $rows = array_map(fn($d): array => [$d->shortcode, $d->cnt, $d->entries, number_format($d->total_photos)], $dupCountriesByCode);
             $this->table(['Shortcode', 'Duplicates', 'Entries (id:name)', 'Photos Affected'], $rows);
         }
 
@@ -98,7 +98,7 @@ class LocationAnalysisCommand extends Command
         if (empty($dupStates)) {
             $this->info('  None ✓');
         } else {
-            $rows = array_map(fn($d) => [$d->country_name, $d->state, $d->cnt, $d->ids, number_format($d->total_photos)], $dupStates);
+            $rows = array_map(fn($d): array => [$d->country_name, $d->state, $d->cnt, $d->ids, number_format($d->total_photos)], $dupStates);
             $this->table(['Country', 'State Name', 'Duplicates', 'IDs', 'Photos Affected'], $rows);
             $total = count($dupStates);
             if ($total >= 30) {
@@ -127,7 +127,7 @@ class LocationAnalysisCommand extends Command
         if (empty($dupCities)) {
             $this->info('  None ✓');
         } else {
-            $rows = array_map(fn($d) => [$d->state_name, $d->city, $d->cnt, $d->ids, number_format($d->total_photos)], $dupCities);
+            $rows = array_map(fn($d): array => [$d->state_name, $d->city, $d->cnt, $d->ids, number_format($d->total_photos)], $dupCities);
             $this->table(['State', 'City Name', 'Duplicates', 'IDs', 'Photos Affected'], $rows);
             $total = count($dupCities);
             if ($total >= 30) {

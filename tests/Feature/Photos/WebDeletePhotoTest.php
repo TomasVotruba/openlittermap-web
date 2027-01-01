@@ -86,7 +86,7 @@ class WebDeletePhotoTest extends TestCase
         $this->actingAs($owner)->postJson('/api/profile/photos/delete', ['photoid' => $photo->id])->assertOk();
         $this->assertDatabaseMissing('photos', ['id' => $photo->id]);
         $this->assertSame($level, $cleanupLevel);
-        Queue::assertPushed(DeletePhotoFiles::class, fn ($job) => $job->filename === $photo->filename);
+        Queue::assertPushed(DeletePhotoFiles::class, fn ($job): bool => $job->filename === $photo->filename);
         $this->postJson('/api/profile/photos/delete', ['photoid' => $photo->id])->assertNotFound();
         $this->assertEquals(30, $owner->refresh()->xp);
     }

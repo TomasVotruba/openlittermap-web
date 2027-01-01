@@ -103,7 +103,7 @@ class ReprocessPhotoMetrics extends Command
     private function resolvePhotoIds()
     {
         if ($ids = $this->option('photo-ids')) {
-            return collect(explode(',', $ids))->map(fn ($id) => (int) trim($id))->filter();
+            return collect(explode(',', $ids))->map(fn ($id): int => (int) trim($id))->filter();
         }
 
         if ($file = $this->option('from-file')) {
@@ -114,7 +114,7 @@ class ReprocessPhotoMetrics extends Command
             }
 
             return collect(file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES))
-                ->map(fn ($id) => (int) trim($id))
+                ->map(fn ($id): int => (int) trim($id))
                 ->filter();
         }
 

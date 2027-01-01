@@ -35,7 +35,7 @@ class UploadBroadcastVisibilityTest extends TestCase
         Event::assertDispatched(ImageUploaded::class);
         Event::assertDispatched(
             NewCityAdded::class,
-            fn ($e) => $e->lat !== null && $e->lon !== null && $e->photoId !== null
+            fn ($e): bool => $e->lat !== null && $e->lon !== null && $e->photoId !== null
         );
     }
 
@@ -85,12 +85,12 @@ class UploadBroadcastVisibilityTest extends TestCase
         $team->users()->attach($member->id);
         $id = $this->uploadAs($member);
 
-        Event::assertDispatched(ImageUploaded::class, fn ($event) =>
+        Event::assertDispatched(ImageUploaded::class, fn ($event): bool =>
             $event->photoId === $id && $event->userId === null && $event->teamId === null
             && $event->teamName === null && $event->user === ['name' => '', 'username' => '']
         );
-        Event::assertDispatched(NewCountryAdded::class, fn ($event) => $event->userId === null);
-        Event::assertDispatched(NewStateAdded::class, fn ($event) => $event->userId === null);
+        Event::assertDispatched(NewCountryAdded::class, fn ($event): bool => $event->userId === null);
+        Event::assertDispatched(NewStateAdded::class, fn ($event): bool => $event->userId === null);
     }
 
     public function test_tag_broadcast_requires_a_public_verified_non_safeguarded_community_photo(): void

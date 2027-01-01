@@ -84,7 +84,7 @@ class RedisDataController extends Controller
         }
 
         // Sort by uploads descending
-        usort($users, fn($a, $b) => $b['uploads'] <=> $a['uploads']);
+        usort($users, fn($a, $b): int => $b['uploads'] <=> $a['uploads']);
 
         return $users;
     }
@@ -376,7 +376,7 @@ class RedisDataController extends Controller
         }
 
         // Sort by call count
-        uasort($commands, fn($a, $b) => $b['calls'] <=> $a['calls']);
+        uasort($commands, fn($a, $b): int => $b['calls'] <=> $a['calls']);
 
         return array_slice($commands, 0, 10, true);
     }

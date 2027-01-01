@@ -304,7 +304,7 @@ class LocationService
         }
 
         $results = $this->safeRedis(
-            fn() => $this->zrangeWithScores($rankingKey, $offset, $offset + $perPage - 1, $sortDir === 'desc'),
+            fn(): array => $this->zrangeWithScores($rankingKey, $offset, $offset + $perPage - 1, $sortDir === 'desc'),
             []
         );
 
@@ -761,7 +761,7 @@ class LocationService
     {
         $rankKey = RedisKeys::ranking('{g}', $dimension);
         $topItems = $this->safeRedis(
-            fn() => $this->zrangeWithScores($rankKey, 0, $limit - 1, true),
+            fn(): array => $this->zrangeWithScores($rankKey, 0, $limit - 1, true),
             []
         );
 

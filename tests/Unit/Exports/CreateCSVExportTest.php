@@ -42,7 +42,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 2);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 2);
         $obj1 = $category->litterObjects[0];
         $obj2 = $category->litterObjects[1];
 
@@ -101,7 +101,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 2);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 2);
         $obj1 = $category->litterObjects[0];
         $obj2 = $category->litterObjects[1];
 
@@ -186,7 +186,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 1);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 1);
         $obj = $category->litterObjects->first();
         $cloId = CategoryObject::where('category_id', $category->id)->where('litter_object_id', $obj->id)->value('id');
 
@@ -225,7 +225,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 2);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 2);
         $obj1 = $category->litterObjects[0];
         $obj2 = $category->litterObjects[1];
 
@@ -281,7 +281,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 1);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 1);
         $obj = $category->litterObjects->first();
         $cloId = CategoryObject::where('category_id', $category->id)->where('litter_object_id', $obj->id)->value('id');
 
@@ -524,7 +524,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 1);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 1);
         $obj = $category->litterObjects->first();
         $cloId = CategoryObject::where('category_id', $category->id)->where('litter_object_id', $obj->id)->value('id');
         $unclassifiedCloId = $this->getUnclassifiedOtherCloId();
@@ -608,7 +608,7 @@ class CreateCSVExportTest extends TestCase
         $category = Category::with(['litterObjects' => fn ($q) => $q->orderBy('litter_objects.id')])
             ->orderBy('id')
             ->get()
-            ->first(fn ($c) => $c->litterObjects->count() >= 1);
+            ->first(fn ($c): bool => $c->litterObjects->count() >= 1);
         $obj = $category->litterObjects->first();
         $cloId = CategoryObject::where('category_id', $category->id)->where('litter_object_id', $obj->id)->value('id');
 

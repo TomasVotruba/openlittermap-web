@@ -225,8 +225,8 @@ class WorldClusterRollupTest extends TestCase
     public function test_worker_runs_every_five_minutes_and_comparison_precedes_the_nightly_rebuild(): void
     {
         $events = collect(app(Kernel::class)->resolveConsoleSchedule()->events())
-            ->filter(fn ($event) => str_contains($event->command ?? '', 'clustering:'))
-            ->reject(fn ($event) => str_contains($event->command, 'clustering:year'))->values();
+            ->filter(fn ($event): bool => str_contains($event->command ?? '', 'clustering:'))
+            ->reject(fn ($event): bool => str_contains($event->command, 'clustering:year'))->values();
         $this->assertCount(3, $events);
         foreach ($events as $event) {
             $this->assertFalse($event->runInBackground);
@@ -269,7 +269,7 @@ class WorldClusterRollupTest extends TestCase
             $mock->shouldReceive('clusterTile')->once()->andThrow($cause);
         });
         $this->artisan('clustering:process-dirty')->assertFailed();
-        Exceptions::assertReported(fn (RuntimeException $error) => $error === $cause);
+        Exceptions::assertReported(fn (RuntimeException $error): bool => $error === $cause);
         $this->artisan('clustering:process-dirty')->assertFailed();
         $this->assertDatabaseHas('dirty_tiles', ['tile_key' => $photo->tile_key, 'attempts' => 1]);
         $this->app->instance(ClusteringService::class, $this->grid);
@@ -290,7 +290,7 @@ class WorldClusterRollupTest extends TestCase
         $this->artisan('clustering:process-dirty')->assertFailed();
         $this->artisan('clustering:process-dirty')->assertFailed();
         Exceptions::assertReportedCount(2);
-        Exceptions::assertReported(fn (RuntimeException $error) => $error->getMessage() === 'tile failed');
+        Exceptions::assertReported(fn (RuntimeException $error): bool => $error->getMessage() === 'tile failed');
         $this->assertDatabaseHas('dirty_tiles', ['tile_key' => $photo->tile_key, 'attempts' => 1]);
         $this->assertDatabaseCount('clusters', 0);
     }
@@ -328,7 +328,7 @@ class WorldClusterRollupTest extends TestCase
             SentrySdk::setCurrentHub($hub);
             $integration->boot();
             $comparison = collect(app(Kernel::class)->resolveConsoleSchedule()->events())
-                ->first(fn ($event) => str_contains($event->command ?? '', '--compare-world'));
+                ->first(fn ($event): bool => str_contains($event->command ?? '', '--compare-world'));
             foreach ([0, 1] as $exitCode) {
                 $comparison->callBeforeCallbacks($this->app);
                 $comparison->finish($this->app, $exitCode);

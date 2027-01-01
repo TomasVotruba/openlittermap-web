@@ -56,7 +56,7 @@ class LeaderboardController extends Controller
         $users = $this->formatUserData($result['ranked'], $start, $showAccounts);
 
         // Global counts (independent of filters)
-        $activeUsers = Cache::remember('leaderboard:global:active_users', 300, fn () =>
+        $activeUsers = Cache::remember('leaderboard:global:active_users', 300, fn (): int =>
             (int) Redis::zCard(RedisKeys::xpRanking(RedisKeys::global()))
         );
 
@@ -146,7 +146,7 @@ class LeaderboardController extends Controller
             ->select('user_id', 'xp')
             ->get();
 
-        $ranked = $rows->map(fn ($row) => ['id' => (int) $row->user_id, 'xp' => (float) $row->xp]);
+        $ranked = $rows->map(fn ($row): array => ['id' => (int) $row->user_id, 'xp' => (float) $row->xp]);
 
         // Current user's rank
         $currentUserRank = null;

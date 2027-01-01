@@ -54,7 +54,7 @@ class ValidateBrands extends Command
         // Apply min-photos filter
         $minPhotos = (int) $this->option('min-photos');
         if ($minPhotos > 0) {
-            $brands = array_filter($brands, fn($b) => ($b['photo_count'] ?? 0) >= $minPhotos);
+            $brands = array_filter($brands, fn($b): bool => ($b['photo_count'] ?? 0) >= $minPhotos);
 
             if (empty($brands)) {
                 $this->error("No brands found with at least {$minPhotos} photos");
@@ -94,7 +94,7 @@ class ValidateBrands extends Command
         }
 
         // Remove brands with no remaining objects
-        $brands = array_filter($brands, fn($b) => !empty($b['objects']));
+        $brands = array_filter($brands, fn($b): bool => !empty($b['objects']));
 
         if ($this->option('dry-run')) {
             return $this->handleDryRun($brands);
@@ -170,7 +170,7 @@ class ValidateBrands extends Command
 
                 // Help user find similar brands (case-insensitive search)
                 $this->line("Did you mean one of these?");
-                $similar = array_filter(array_keys($allBrands), fn($k) =>
+                $similar = array_filter(array_keys($allBrands), fn($k): bool =>
                     stripos($k, substr($brandKey, 0, min(3, strlen($brandKey)))) !== false
                 );
                 foreach (array_slice($similar, 0, 10) as $key) {
@@ -183,7 +183,7 @@ class ValidateBrands extends Command
         } elseif ($letter = $this->option('letter')) {
             // For letter filtering, check first character case-insensitively
             $letter = strtolower($letter);
-            return array_filter($allBrands, fn($b, $key) =>
+            return array_filter($allBrands, fn($b, $key): bool =>
                 strtolower(substr($key, 0, 1)) === $letter,
                 ARRAY_FILTER_USE_BOTH
             );
@@ -207,7 +207,7 @@ class ValidateBrands extends Command
         $this->warn('DRY RUN MODE - No API calls will be made');
         $this->newLine();
 
-        $totalObjects = array_sum(array_map(fn($b) => count($b['objects']), $brands));
+        $totalObjects = array_sum(array_map(fn($b): int => count($b['objects']), $brands));
 
         // Calculate photo count distribution
         $photoDistribution = [

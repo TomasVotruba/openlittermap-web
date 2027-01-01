@@ -369,7 +369,7 @@ class CreateCSVExportLongFormatTest extends TestCase
         $this->assertEquals(15, $sumAll, 'naive SUM(quantity) overcounts: 5 (bare) + 5 (glass) + 5 (plastic)');
 
         // Dedup by filtering to the bare-object row (material/brand/custom_tag all empty) recovers parent qty
-        $bareRows = array_filter($rows, fn ($r) => $r[9] === '' && $r[10] === '' && $r[11] === '');
+        $bareRows = array_filter($rows, fn ($r): bool => $r[9] === '' && $r[10] === '' && $r[11] === '');
         $this->assertCount(1, $bareRows);
         $this->assertEquals(5, array_values($bareRows)[0][12]);
     }

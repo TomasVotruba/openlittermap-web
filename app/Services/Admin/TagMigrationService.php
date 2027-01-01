@@ -73,7 +73,7 @@ final class TagMigrationService
         abort_if($page > $photos->lastPage(), 409, 'The available photos changed. Reopen the preview.');
 
         return [
-            'samples' => $photos->getCollection()->map(fn (Photo $photo) => [
+            'samples' => $photos->getCollection()->map(fn (Photo $photo): array => [
                 'id' => $photo->id, 'filename' => $photo->five_hundred_square_filepath ?: $photo->filename,
             ]),
             'sample_pagination' => [
@@ -142,7 +142,7 @@ final class TagMigrationService
                 'o.key as object_key', 't.key as type_key', 'c.key as category_key',
                 'e.id as extra_id', 'e.tag_type', 'e.tag_type_id', 'e.quantity as extra_quantity');
 
-        return $tags->cursor()->chunkWhile(fn ($item, $key, $group) => $item->photo_id === $group->last()->photo_id);
+        return $tags->cursor()->chunkWhile(fn ($item, $key, $group): bool => $item->photo_id === $group->last()->photo_id);
     }
 
     /** Score all tags in the same pass that binds the preview to the current photo data. */

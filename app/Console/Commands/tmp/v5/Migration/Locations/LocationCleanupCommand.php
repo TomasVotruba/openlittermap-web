@@ -345,7 +345,7 @@ class LocationCleanupCommand extends Command
             }
 
             $keeper = $candidates[0];
-            $names = array_map(fn($c) => "\"{$c->country}\"", $candidates);
+            $names = array_map(fn($c): string => "\"{$c->country}\"", $candidates);
             $this->info("    Shortcode \"{$dup->shortcode}\": merging " . implode(', ', $names) . " → keeper #{$keeper->id} \"{$keeper->country}\"");
 
             for ($i = 1; $i < count($candidates); $i++) {

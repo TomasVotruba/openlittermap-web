@@ -273,7 +273,7 @@ class SchoolTeamLifecycleTest extends TestCase
 
         // Students should see pseudonyms for other students
         $studentNames = $members
-            ->filter(fn ($m) => $m['id'] !== $teacher->id)
+            ->filter(fn ($m): bool => $m['id'] !== $teacher->id)
             ->pluck('name');
 
         foreach ($studentNames as $name) {

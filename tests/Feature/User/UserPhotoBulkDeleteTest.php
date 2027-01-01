@@ -44,7 +44,7 @@ class UserPhotoBulkDeleteTest extends TestCase
         $this->assertEquals(7, $this->user->refresh()->xp);
 
         $this->assertDatabaseMissing('photos', ['id' => $photo->id]);
-        Queue::assertPushed(DeletePhotoFiles::class, fn ($job) => $job->filename === $photo->filename);
+        Queue::assertPushed(DeletePhotoFiles::class, fn ($job): bool => $job->filename === $photo->filename);
     }
 
     public function test_bulk_delete_rolls_back_credit_when_row_deletion_is_cancelled(): void
@@ -53,7 +53,7 @@ class UserPhotoBulkDeleteTest extends TestCase
             'verified' => 0, 'verification' => 0, 'processed_at' => now(), 'processed_xp' => 3,
         ]);
         Storage::disk('s3')->put($photo->filename, 'original');
-        Photo::deleting(fn (Photo $deleting) => $deleting->is($photo) ? false : null);
+        Photo::deleting(fn (Photo $deleting): ?bool => $deleting->is($photo) ? false : null);
 
         $this->actingAs($this->user)->postJson('/api/user/profile/photos/delete', [
             'selectAll' => false, 'inclIds' => [$photo->id],

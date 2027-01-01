@@ -77,11 +77,11 @@ class SafeguardingTest extends TestCase
         $members = collect($response->json('result.data'));
 
         $this->assertTrue(
-            $members->contains(fn ($m) => $m['name'] === 'Ms. Murphy'),
+            $members->contains(fn ($m): bool => $m['name'] === 'Ms. Murphy'),
             'Teacher should see their own real name'
         );
         $this->assertTrue(
-            $members->contains(fn ($m) => $m['name'] === 'Student Name 1'),
+            $members->contains(fn ($m): bool => $m['name'] === 'Student Name 1'),
             'Teacher should see student real names'
         );
     }
@@ -98,19 +98,19 @@ class SafeguardingTest extends TestCase
         $members = collect($response->json('result.data'));
 
         $this->assertFalse(
-            $members->contains(fn ($m) => $m['name'] === 'Student Name 1'),
+            $members->contains(fn ($m): bool => $m['name'] === 'Student Name 1'),
             'Real student names should be hidden'
         );
         $this->assertFalse(
-            $members->contains(fn ($m) => $m['name'] === 'Ms. Murphy'),
+            $members->contains(fn ($m): bool => $m['name'] === 'Ms. Murphy'),
             'Teacher name should be hidden from students'
         );
         $this->assertTrue(
-            $members->contains(fn ($m) => str_starts_with($m['name'], 'Student ')),
+            $members->contains(fn ($m): bool => str_starts_with($m['name'], 'Student ')),
             'Should see "Student N" format'
         );
         $this->assertTrue(
-            $members->every(fn ($m) => $m['username'] === null),
+            $members->every(fn ($m): bool => $m['username'] === null),
             'Usernames should be null'
         );
     }
@@ -130,7 +130,7 @@ class SafeguardingTest extends TestCase
         $members = collect($response->json('result.data'));
 
         $this->assertTrue(
-            $members->contains(fn ($m) => $m['name'] === 'Student Name 1'),
+            $members->contains(fn ($m): bool => $m['name'] === 'Student Name 1'),
             'Admin with permission should see real names'
         );
     }
@@ -169,8 +169,8 @@ class SafeguardingTest extends TestCase
         $response->assertOk();
         $members = collect($response->json('result.data'));
 
-        $this->assertTrue($members->contains(fn ($m) => $m['name'] === 'Visible Member'));
-        $this->assertTrue($members->contains(fn ($m) => $m['username'] === 'visible123'));
+        $this->assertTrue($members->contains(fn ($m): bool => $m['name'] === 'Visible Member'));
+        $this->assertTrue($members->contains(fn ($m): bool => $m['username'] === 'visible123'));
     }
 
     public function test_leader_can_toggle_safeguarding()

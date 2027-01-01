@@ -97,7 +97,7 @@ class AchievementsLiveFlowTest extends TestCase
     {
         // Verify CustomTagChecker is in the tagged set
         $checkers = iterator_to_array(app()->tagged('achievement.checker'));
-        $checkerClasses = array_map(fn($c) => get_class($c), $checkers);
+        $checkerClasses = array_map(fn($c): string => get_class($c), $checkers);
 
         $this->assertContains(CustomTagChecker::class, $checkerClasses);
 

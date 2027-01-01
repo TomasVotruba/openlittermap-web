@@ -11,7 +11,7 @@ class AddNewTags extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('food', function (Blueprint $table): void {
             $table->integer('chewing_gum')->unsigned()->nullable();

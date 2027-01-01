@@ -11,7 +11,7 @@ class CreateDumpsTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         // Check if the table exists
         if (Schema::hasTable('dumping')) {
@@ -32,7 +32,7 @@ class CreateDumpsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('dumps');
     }

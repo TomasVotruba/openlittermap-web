@@ -11,7 +11,7 @@ class AddSettingsToEachTeam extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('team_user', function (Blueprint $table): void {
             $table->boolean('show_name_maps')->default(false);
@@ -26,7 +26,7 @@ class AddSettingsToEachTeam extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('team_user', function (Blueprint $table): void {
             $table->dropColumn('show_name_maps');

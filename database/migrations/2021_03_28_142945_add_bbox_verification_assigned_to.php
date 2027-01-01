@@ -11,7 +11,7 @@ class AddBboxVerificationAssignedTo extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->unsignedBigInteger('bbox_verification_assigned_to')->nullable();
@@ -23,7 +23,7 @@ class AddBboxVerificationAssignedTo extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->dropColumn('bbox_verification_assigned_to');

@@ -11,7 +11,7 @@ class AddTotalContributorsToCities extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->integer('total_contributors')->unsigned()->default(0);
@@ -23,7 +23,7 @@ class AddTotalContributorsToCities extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->dropColumn('total_contributors');

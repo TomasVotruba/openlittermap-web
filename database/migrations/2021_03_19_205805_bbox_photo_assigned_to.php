@@ -11,7 +11,7 @@ class BboxPhotoAssignedTo extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->unsignedInteger('bbox_assigned_to')->nullable();
@@ -23,7 +23,7 @@ class BboxPhotoAssignedTo extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->dropColumn('bbox_assigned_to');

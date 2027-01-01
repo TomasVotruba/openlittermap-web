@@ -11,7 +11,7 @@ class ChangeDefaultTotalLitterOnCities extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->integer('total_litter')->default(1)->change();

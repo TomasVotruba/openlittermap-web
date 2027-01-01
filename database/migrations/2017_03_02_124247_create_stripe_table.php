@@ -11,7 +11,7 @@ class CreateStripeTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('stripe', function (Blueprint $table): void {
             $table->increments('id');
@@ -29,7 +29,7 @@ class CreateStripeTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('stripe');
     }

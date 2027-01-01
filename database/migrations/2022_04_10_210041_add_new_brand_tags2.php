@@ -11,7 +11,7 @@ class AddNewBrandTags2 extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('brands', function (Blueprint $table): void {
             $table->integer('tim_hortons')->unsigned()->nullable();

@@ -11,7 +11,7 @@ class AddStripeActiveToSubscriptions extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('subscriptions', function (Blueprint $table): void {
             $table->integer('stripe_active')->unsigned()->default(0);

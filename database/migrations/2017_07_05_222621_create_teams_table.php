@@ -11,7 +11,7 @@ class CreateTeamsTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('teams', function (Blueprint $table): void {
             $table->increments('id');
@@ -31,7 +31,7 @@ class CreateTeamsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('teams', function (Blueprint $table): void {
             $table->dropForeign(['leader']);

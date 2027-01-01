@@ -11,7 +11,7 @@ class CreateAdminVerificationLogsTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('admin_verification_logs', function (Blueprint $table): void {
             $table->id();
@@ -33,7 +33,7 @@ class CreateAdminVerificationLogsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('admin_verification_logs');
     }

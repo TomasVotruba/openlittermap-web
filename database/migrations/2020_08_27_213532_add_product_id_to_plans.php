@@ -11,7 +11,7 @@ class AddProductIdToPlans extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('plans', function (Blueprint $table): void {
             $table->string('product_id')->nullable();
@@ -23,7 +23,7 @@ class AddProductIdToPlans extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('plans', function (Blueprint $table): void {
             $table->dropColumn('product_id');

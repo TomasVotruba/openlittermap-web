@@ -11,7 +11,7 @@ class AddVerifyRemainingToUsers extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->integer('verify_remaining')->unsigned()->default(0);
@@ -23,7 +23,7 @@ class AddVerifyRemainingToUsers extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->dropColumn('verify_remaining');

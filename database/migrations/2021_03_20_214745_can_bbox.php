@@ -11,7 +11,7 @@ class CanBbox extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->boolean('can_bbox')->default(false);
@@ -23,7 +23,7 @@ class CanBbox extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->dropColumn('can_bbox');

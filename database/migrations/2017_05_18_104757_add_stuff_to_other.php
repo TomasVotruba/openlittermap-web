@@ -11,7 +11,7 @@ class AddStuffToOther extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('others', function (Blueprint $table): void {
             $table->integer('plastic_bags')->unsigned()->nullable();
@@ -29,7 +29,7 @@ class AddStuffToOther extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('others', function (Blueprint $table): void {
             $table->dropColumn('plastic_bags');

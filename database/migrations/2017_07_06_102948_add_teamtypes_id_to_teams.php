@@ -11,7 +11,7 @@ class AddTeamtypesIdToTeams extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('teams', function (Blueprint $table): void {
             $table->integer('type_id')->unsigned()->nullable();
@@ -25,7 +25,7 @@ class AddTeamtypesIdToTeams extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('teams', function (Blueprint $table): void {
             $table->dropForeign(['type_id']);

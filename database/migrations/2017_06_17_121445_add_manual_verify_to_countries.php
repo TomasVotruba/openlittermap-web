@@ -11,7 +11,7 @@ class AddManualVerifyToCountries extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('countries', function (Blueprint $table): void {
             $table->boolean('manual_verify')->default(0);
@@ -23,7 +23,7 @@ class AddManualVerifyToCountries extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('countries', function (Blueprint $table): void {
             //

@@ -11,7 +11,7 @@ class CreateMerchantPhotosTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('merchant_photos', function (Blueprint $table): void {
             $table->id();
@@ -32,7 +32,7 @@ class CreateMerchantPhotosTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('merchant_photos');
     }

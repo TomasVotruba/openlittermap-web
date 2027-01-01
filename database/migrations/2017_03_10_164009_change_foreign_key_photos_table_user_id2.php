@@ -11,7 +11,7 @@ class ChangeForeignKeyPhotosTableUserId2 extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
          Schema::table('photos', function (Blueprint $table): void {
 //             $table->foreign('user_id')->references('id')->on('users');
@@ -23,7 +23,7 @@ class ChangeForeignKeyPhotosTableUserId2 extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
 //            $table->dropForeign(['user_id']);

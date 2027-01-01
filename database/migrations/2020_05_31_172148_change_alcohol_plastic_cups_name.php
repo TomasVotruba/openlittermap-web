@@ -11,7 +11,7 @@ class ChangeAlcoholPlasticCupsName extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('alcohol', function (Blueprint $table): void {
             $table->renameColumn('plastic_cups', 'alcohol_plastic_cups');
@@ -23,7 +23,7 @@ class ChangeAlcoholPlasticCupsName extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('alcohol', function (Blueprint $table): void {
             //

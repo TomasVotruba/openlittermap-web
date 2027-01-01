@@ -11,7 +11,7 @@ class AddDefaultValueToCitynameOnCities extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->string('city')->default('not found')->change();

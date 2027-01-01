@@ -11,7 +11,7 @@ class AddGhostnetsToCoastal extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('coastal', function (Blueprint $table): void {
             $table->unsignedInteger('ghost_nets')->nullable();
@@ -23,7 +23,7 @@ class AddGhostnetsToCoastal extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('coastal', function (Blueprint $table): void {
             $table->dropColumn('ghost_nets');

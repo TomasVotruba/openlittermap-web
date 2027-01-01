@@ -11,7 +11,7 @@ class AddYearToGlobalClusters extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('clusters', function (Blueprint $table): void {
             $table->year('year')->nullable()->index();
@@ -29,7 +29,7 @@ class AddYearToGlobalClusters extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('clusters', function (Blueprint $table): void {
             $table->dropColumn('year');

@@ -11,7 +11,7 @@ class AddHandSanitizersToSanitary extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('sanitary', function (Blueprint $table): void {
             $table->integer('hand_sanitiser')->nullable();
@@ -23,7 +23,7 @@ class AddHandSanitizersToSanitary extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('sanitary', function (Blueprint $table): void {
             $table->dropColumn('hand_sanitiser');

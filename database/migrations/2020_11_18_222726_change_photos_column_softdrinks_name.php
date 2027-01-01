@@ -11,7 +11,7 @@ class ChangePhotosColumnSoftdrinksName extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('countries', function (Blueprint $table): void {
             $table->renameColumn('total_softDrinks', 'total_softdrinks');

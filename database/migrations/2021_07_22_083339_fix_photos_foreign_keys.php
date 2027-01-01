@@ -11,7 +11,7 @@ class FixPhotosForeignKeys extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->dropForeign('photos_alcohol_id_foreign');

@@ -9,7 +9,7 @@ class CreateWebSocketsStatisticsEntriesTable extends Migration
     /**
      * Run the migrations.
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('websockets_statistics_entries', function (Blueprint $table): void {
             $table->increments('id');
@@ -23,7 +23,7 @@ class CreateWebSocketsStatisticsEntriesTable extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('websockets_statistics_entries');
     }

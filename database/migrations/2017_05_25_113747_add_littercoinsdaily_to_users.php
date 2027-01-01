@@ -11,7 +11,7 @@ class AddLittercoinsdailyToUsers extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->integer('littercoin_allowance')->unsigned()->default(0);
@@ -23,7 +23,7 @@ class AddLittercoinsdailyToUsers extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->dropColumn('littercoin_allowance');

@@ -11,7 +11,7 @@ class AddDescriptionToPlans extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('plans', function (Blueprint $table): void {
             $table->string('subtitle')->nullable();
@@ -23,7 +23,7 @@ class AddDescriptionToPlans extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('plans', function (Blueprint $table): void {
             $table->dropColumn('subtitle');

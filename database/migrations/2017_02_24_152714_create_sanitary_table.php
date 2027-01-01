@@ -11,7 +11,7 @@ class CreateSanitaryTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('sanitary', function (Blueprint $table): void {
             $table->increments('id');
@@ -29,7 +29,7 @@ class CreateSanitaryTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('sanitary');
     }

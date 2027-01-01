@@ -11,7 +11,7 @@ class AddTotalsToCountries extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('countries', function (Blueprint $table): void {
             $table->integer('total_images')->unsigned()->nullable();
@@ -34,7 +34,7 @@ class AddTotalsToCountries extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('countries', function (Blueprint $table): void {
             $table->dropColumn('total_images');

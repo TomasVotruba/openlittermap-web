@@ -11,7 +11,7 @@ class CreateTeamClustersTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('team_clusters', function (Blueprint $table): void {
             $table->id();
@@ -35,7 +35,7 @@ class CreateTeamClustersTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('team_clusters');
     }

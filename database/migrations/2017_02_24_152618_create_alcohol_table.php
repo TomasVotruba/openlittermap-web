@@ -11,7 +11,7 @@ class CreateAlcoholTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('alcohol', function (Blueprint $table): void {
             $table->increments('id');
@@ -33,7 +33,7 @@ class CreateAlcoholTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('alcohol');
     }

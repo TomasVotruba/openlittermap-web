@@ -11,7 +11,7 @@ class AddStateIdToCities extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->integer('state_id')->unsigned()->nullable();
@@ -24,7 +24,7 @@ class AddStateIdToCities extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('cities', function (Blueprint $table): void {
             $table->dropForeign(['state_id']);

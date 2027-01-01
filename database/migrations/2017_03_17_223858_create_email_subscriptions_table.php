@@ -11,7 +11,7 @@ class CreateEmailSubscriptionsTable extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('email_subscriptions', function (Blueprint $table): void {
             $table->increments('id');
@@ -25,7 +25,7 @@ class CreateEmailSubscriptionsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('email_subscriptions');
     }

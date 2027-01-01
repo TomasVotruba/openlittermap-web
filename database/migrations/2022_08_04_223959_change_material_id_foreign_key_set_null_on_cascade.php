@@ -11,7 +11,7 @@ class ChangeMaterialIdForeignKeySetNullOnCascade extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->dropForeign(['material_id']);

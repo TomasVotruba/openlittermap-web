@@ -11,7 +11,7 @@ class RenameTablesForEasierTranslation extends Migration
      *
      * @return void
      */
-    public function up ()
+    public function up (): void
     {
         Schema::rename('soft_drinks', 'softdrinks');
         Schema::rename('others', 'other');
@@ -23,7 +23,7 @@ class RenameTablesForEasierTranslation extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::rename('softdrinks', 'soft_drinks');
         Schema::rename('other', 'others');

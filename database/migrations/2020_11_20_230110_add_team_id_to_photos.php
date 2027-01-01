@@ -11,7 +11,7 @@ class AddTeamIdToPhotos extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->integer('team_id')->unsigned()->nullable();
@@ -24,7 +24,7 @@ class AddTeamIdToPhotos extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('photos', function (Blueprint $table): void {
             $table->dropForeign('photos_team_id_foreign');

@@ -11,7 +11,7 @@ class AddDefaultValueToStatenameOnStates extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('states', function (Blueprint $table): void {
             $table->string('state')->default('not found')->change();;

@@ -11,7 +11,7 @@ class IsVisibleOnLeaderboards extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('teams', function (Blueprint $table): void {
             $table->boolean('leaderboards')->default(1);
@@ -23,7 +23,7 @@ class IsVisibleOnLeaderboards extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('teams', function (Blueprint $table): void {
             $table->dropColumn('leaderboards');

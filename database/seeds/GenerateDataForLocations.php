@@ -19,11 +19,9 @@ use Faker\Factory as Faker;
 
 class GenerateDataForLocations extends Seeder
 {
-    private AddTagsToPhotoAction $addTagsAction;
-
-    public function __construct(AddTagsToPhotoAction $addTagsAction)
-    {
-        $this->addTagsAction = $addTagsAction;
+    public function __construct(
+        private AddTagsToPhotoAction $addTagsAction,
+    ) {
     }
 
     public function run(): void

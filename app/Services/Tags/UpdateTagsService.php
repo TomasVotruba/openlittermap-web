@@ -15,16 +15,10 @@ use Illuminate\Support\Facades\Log;
  */
 class UpdateTagsService
 {
-    public ClassifyTagsService $classifyTags;
-    public GeneratePhotoSummaryService $generatePhotoSummaryService;
-
     public function __construct(
-        ClassifyTagsService $classifyTags,
-        GeneratePhotoSummaryService $generatePhotoSummaryService
-    )
-    {
-        $this->classifyTags = $classifyTags;
-        $this->generatePhotoSummaryService = $generatePhotoSummaryService;
+        public ClassifyTagsService $classifyTags,
+        public GeneratePhotoSummaryService $generatePhotoSummaryService,
+    ) {
     }
 
     public function updateTags(Photo $photo): void

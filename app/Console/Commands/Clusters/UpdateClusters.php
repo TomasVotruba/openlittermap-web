@@ -25,12 +25,9 @@ class UpdateClusters extends Command
 
     protected $description = 'Update photo clustering';
 
-    private ClusteringService $service;
-
-    public function __construct(ClusteringService $service)
+    public function __construct(private ClusteringService $service)
     {
         parent::__construct();
-        $this->service = $service;
     }
 
     public function handle(): int

@@ -85,10 +85,9 @@ class InMemoryRedis
     {
         $redis = $this;
         $pipe = new class($redis) {
-            private InMemoryRedis $redis;
-            public function __construct(InMemoryRedis $redis)
-            {
-                $this->redis = $redis;
+            public function __construct(
+                private InMemoryRedis $redis,
+            ) {
             }
             /** catch any Redis command, run it on the real redis, then return $this */
             public function __call($method, $args)

@@ -9,11 +9,11 @@ use App\Models\Users\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
-final class AdminReviewFilters
+final readonly class AdminReviewFilters
 {
     public function __construct(
-        private readonly array $filters,
-        private readonly bool $includeTotal = true,
+        private array $filters,
+        private bool $includeTotal = true,
     ) {}
 
     public function totalPending(int $matching): ?int

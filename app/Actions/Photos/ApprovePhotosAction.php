@@ -10,9 +10,9 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 
-final class ApprovePhotosAction
+final readonly class ApprovePhotosAction
 {
-    public function __construct(private readonly ClusteringService $clustering) {}
+    public function __construct(private ClusteringService $clustering) {}
 
     /**
      * Callers supply the admin or teacher eligibility scope. Return only rows this

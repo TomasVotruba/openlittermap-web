@@ -21,9 +21,9 @@ use Illuminate\Support\LazyCollection;
 use Illuminate\Support\Str;
 use Throwable;
 
-final class TagMigrationService
+final readonly class TagMigrationService
 {
-    public function __construct(private readonly TagCatalogue $catalogue) {}
+    public function __construct(private TagCatalogue $catalogue) {}
 
     public function enabled(): bool
     {

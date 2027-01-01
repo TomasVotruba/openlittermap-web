@@ -6,9 +6,9 @@ use App\Services\Points\PublicMapCache;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-final class AnnualClusters
+final readonly class AnnualClusters
 {
-    public function __construct(private readonly ClusteringService $grid) {}
+    public function __construct(private ClusteringService $grid) {}
 
     /** Check the requested range before replacing the first year of a backfill. */
     public function missingTileYear(int $first, int $last): ?int

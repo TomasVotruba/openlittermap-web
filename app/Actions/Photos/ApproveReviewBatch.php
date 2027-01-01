@@ -11,9 +11,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 
-final class ApproveReviewBatch
+final readonly class ApproveReviewBatch
 {
-    public function __construct(private readonly ApprovePhotosAction $approve, private readonly MetricsService $metrics) {}
+    public function __construct(private ApprovePhotosAction $approve, private MetricsService $metrics) {}
 
     /** Lock in ID order even when two reviewers are reviewing each other. */
     public function lockParticipants(int $adminId, int $ownerId): array

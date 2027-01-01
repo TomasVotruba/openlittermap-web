@@ -12,9 +12,9 @@ use App\Services\Admin\AdminReviewFilters;
 use App\Services\Tags\ReviewTags;
 use Illuminate\Support\Facades\DB;
 
-final class PhotoApprovalService
+final readonly class PhotoApprovalService
 {
-    public function __construct(private readonly ApproveReviewBatch $batch) {}
+    public function __construct(private ApproveReviewBatch $batch) {}
 
     /** Caller holds the owner lock. Use a current read even after taking a snapshot. */
     private function ensureIdle(int $userId): void

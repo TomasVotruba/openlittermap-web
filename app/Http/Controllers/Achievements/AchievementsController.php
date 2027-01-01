@@ -89,7 +89,7 @@ class AchievementsController extends Controller
             }
 
             // Sort objects by progress (highest first) then by name
-            usort($categoryData['objects'], function ($a, $b) {
+            usort($categoryData['objects'], function (array $a, array $b) {
                 $progressDiff = $b['achievement']['progress'] - $a['achievement']['progress'];
                 if ($progressDiff !== 0) {
                     return $progressDiff;
@@ -101,7 +101,7 @@ class AchievementsController extends Controller
         }
 
         // Sort categories by progress (highest first) then by name
-        usort($result, function ($a, $b) {
+        usort($result, function (array $a, array $b) {
             $progressDiff = $b['achievement']['progress'] - $a['achievement']['progress'];
             if ($progressDiff !== 0) {
                 return $progressDiff;

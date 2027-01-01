@@ -119,7 +119,7 @@ class DailyReportTweet extends Command
         try {
             $newCities = $this->getNewCities($yesterday, 3);
             if (! empty($newCities)) {
-                $cityParts = array_map(function ($city): string {
+                $cityParts = array_map(function (array $city): string {
                     $flag = $this->countryFlag($city['shortcode']);
                     return "{$city['city']} {$flag}";
                 }, $newCities);

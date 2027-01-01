@@ -207,7 +207,7 @@ class ValidateBrands extends Command
         $this->warn('DRY RUN MODE - No API calls will be made');
         $this->newLine();
 
-        $totalObjects = array_sum(array_map(fn($b): int => count($b['objects']), $brands));
+        $totalObjects = array_sum(array_map(fn(array $b): int => count($b['objects']), $brands));
 
         // Calculate photo count distribution
         $photoDistribution = [

@@ -84,7 +84,7 @@ class RedisDataController extends Controller
         }
 
         // Sort by uploads descending
-        usort($users, fn($a, $b): int => $b['uploads'] <=> $a['uploads']);
+        usort($users, fn(array $a, array $b): int => $b['uploads'] <=> $a['uploads']);
 
         return $users;
     }
@@ -269,7 +269,7 @@ class RedisDataController extends Controller
         }
 
         // Calculate activity stats
-        $activeDays = array_filter($activity, fn($day) => $day['active']);
+        $activeDays = array_filter($activity, fn(array $day) => $day['active']);
         $activityRate = count($activeDays) / 30 * 100;
 
         return [

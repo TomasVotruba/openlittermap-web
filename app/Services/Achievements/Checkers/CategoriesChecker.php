@@ -86,7 +86,7 @@ class CategoriesChecker extends AchievementChecker
 
         // Sort each group by threshold
         foreach ($index as &$group) {
-            usort($group, fn($a, $b): int => $a['threshold'] <=> $b['threshold']);
+            usort($group, fn(array $a, array $b): int => $a['threshold'] <=> $b['threshold']);
         }
 
         return $index;

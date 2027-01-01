@@ -76,7 +76,7 @@ final class TagCatalogue
                     'records' => 0, 'items' => 0, 'quick_tags' => 0, 'typed' => 0,
                 ];
             }
-            $broken = array_filter($parts, fn ($part) => $part['missing']);
+            $broken = array_filter($parts, fn (array $part) => $part['missing']);
             $rule = $rules[$object->key] ?? null;
             $new = $rule['object'] ?? null;
             $type = $rule['type'] ?? null;

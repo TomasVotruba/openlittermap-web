@@ -53,7 +53,7 @@ class UploadNavigationTest extends TestCase
             ->assertOk()->assertJsonPath('pagination.total', 3)->assertJsonPath('stats.totalPhotos', 3);
         $queries = DB::getQueryLog();
         DB::disableQueryLog();
-        $this->assertCount(1, array_filter($queries, fn ($q): int|false => preg_match('/^select count\(.*from .photos./i', $q['query'])));
+        $this->assertCount(1, array_filter($queries, fn (array $q): int|false => preg_match('/^select count\(.*from .photos./i', $q['query'])));
     }
 
     public function test_backlog_updates_when_photo_count_stays_constant(): void

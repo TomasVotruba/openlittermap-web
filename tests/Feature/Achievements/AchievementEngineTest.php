@@ -89,7 +89,7 @@ class AchievementEngineTest extends TestCase
         ];
 
         // Bulk insert matching actual schema
-        $data = array_map(fn($a): array => array_merge($a, [
+        $data = array_map(fn(array $a): array => array_merge($a, [
             'metadata' => json_encode(['xp' => $a['threshold'] * 10]),
             'created_at' => now(),
             'updated_at' => now(),

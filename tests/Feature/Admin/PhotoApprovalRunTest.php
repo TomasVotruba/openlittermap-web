@@ -99,7 +99,7 @@ class PhotoApprovalRunTest extends TestCase
         $filters = ['user_id' => $this->owner->id, 'country_id' => $this->photo->country_id];
         $rows = $this->getJson('/api/admin/photos?'.http_build_query($filters))->assertOk()->json('photos.data');
 
-        return $filters + ['photos' => array_map(fn ($row): array => [
+        return $filters + ['photos' => array_map(fn (array $row): array => [
             'id' => $row['id'], 'revision' => $row['page_revision'],
         ], $rows)];
     }

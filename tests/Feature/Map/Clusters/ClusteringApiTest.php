@@ -129,7 +129,7 @@ class ClusteringApiTest extends TestCase
         $this->assertGreaterThanOrEqual(2, count($data['features']));
 
         // Verify we got clusters from both sides of dateline
-        $longitudes = array_map(fn($f) => $f['geometry']['coordinates'][0], $data['features']);
+        $longitudes = array_map(fn(array $f) => $f['geometry']['coordinates'][0], $data['features']);
         $hasWest = count(array_filter($longitudes, fn($lon): bool => $lon > 160)) > 0;
         $hasEast = count(array_filter($longitudes, fn($lon): bool => $lon < -160)) > 0;
 

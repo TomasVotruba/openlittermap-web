@@ -57,7 +57,7 @@ class GenerateTimeSeries extends Command
                 ->orderBy('datetime', 'asc')
                 ->get();
 
-            $photos = $photos->groupBy(function($val) {
+            $photos = $photos->groupBy(function($val): string {
                 return Carbon::parse($val->datetime)->format('m-y');
             });
 
@@ -88,7 +88,7 @@ class GenerateTimeSeries extends Command
                 ->orderBy('datetime', 'asc')
                 ->get();
 
-            $photos = $photos->groupBy(function($val) {
+            $photos = $photos->groupBy(function($val): string {
                 return Carbon::parse($val->datetime)->format('m-y');
             });
 
@@ -119,7 +119,7 @@ class GenerateTimeSeries extends Command
                 ->orderBy('datetime', 'asc')
                 ->get();
 
-            $photos = $photos->groupBy(function($val) {
+            $photos = $photos->groupBy(function($val): string {
                 return Carbon::parse($val->datetime)->format('m-y');
             });
 

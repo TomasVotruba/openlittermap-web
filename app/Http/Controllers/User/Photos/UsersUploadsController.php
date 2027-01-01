@@ -65,7 +65,7 @@ class UsersUploadsController extends Controller
             ->pluck('id')->flip();
 
         // Transform the data
-        $photos->through(function ($photo) use ($pending, $user) {
+        $photos->through(function ($photo) use ($pending, $user): array {
             $tags = ReviewTags::forPhoto($photo, upload: true);
             $status = UploadView::status($photo, $pending->has($photo->id));
             $photo->team?->makeHidden('teamType');
@@ -152,7 +152,7 @@ class UsersUploadsController extends Controller
     {
         $userId = Auth::id();
 
-        $locations = Cache::remember("uploads:{$userId}:locations", 300, function () use ($userId) {
+        $locations = Cache::remember("uploads:{$userId}:locations", 300, function () use ($userId): array {
             // Get distinct location combinations directly from DB
             $rows = Photo::where('user_id', $userId)
                 ->whereNotNull('country_id')

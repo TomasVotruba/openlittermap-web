@@ -40,7 +40,7 @@ class AddTagsToPhotoAction
         bool $skipVerification = false,
         bool $replacingObservations = false,
     ): array {
-        return DB::transaction(function () use ($userId, $photoId, $tags, $skipVerification, $replacingObservations) {
+        return DB::transaction(function () use ($userId, $photoId, $tags, $skipVerification, $replacingObservations): array {
             $photoTags = $this->addTagsToPhoto($userId, $photoId, $tags);
 
             // Generate summary JSON + XP — MetricsService reads from these

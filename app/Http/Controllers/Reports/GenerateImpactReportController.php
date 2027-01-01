@@ -144,7 +144,7 @@ class GenerateImpactReportController extends Controller
             ->keyBy('id');
 
         return $rows
-            ->map(function ($row, int $index) use ($users) {
+            ->map(function ($row, int $index) use ($users): ?array {
                 $user = $users->get($row->user_id);
                 if (! $user) return null;
 

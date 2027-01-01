@@ -96,7 +96,7 @@ class TeamsClusterController extends Controller
      */
     private function photosToGeojson($photos): array
     {
-        $features = $photos->map(function (Photo $photo) {
+        $features = $photos->map(function (Photo $photo): array {
             $user = $photo->hidesMapIdentity() ? null : $photo->user;
             $name = $user?->show_name_maps ? $user->name : null;
             $username = $user?->show_username_maps ? $user->username : null;

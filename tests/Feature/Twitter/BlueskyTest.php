@@ -92,7 +92,7 @@ class BlueskyTest extends TestCase
         $this->assertEquals('at://did/post/1', $result['first_id']);
 
         // The reply must point root + parent at the first post.
-        Http::assertSent(function ($r) {
+        Http::assertSent(function ($r): bool {
             if (! str_contains($r->url(), 'createRecord')) {
                 return false;
             }
@@ -116,7 +116,7 @@ class BlueskyTest extends TestCase
 
         Bluesky::post('See https://openlittermap.com/global now');
 
-        Http::assertSent(function ($r) {
+        Http::assertSent(function ($r): bool {
             if (! str_contains($r->url(), 'createRecord')) {
                 return false;
             }
@@ -151,7 +151,7 @@ class BlueskyTest extends TestCase
         @unlink($path);
 
         Http::assertSent(fn ($r): bool => str_contains($r->url(), 'uploadBlob'));
-        Http::assertSent(function ($r) {
+        Http::assertSent(function ($r): bool {
             if (! str_contains($r->url(), 'createRecord')) {
                 return false;
             }

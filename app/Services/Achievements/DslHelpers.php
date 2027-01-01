@@ -87,7 +87,7 @@ final class DslHelpers
             ),
 
             /* run-time: vars array comes first, *then* the expression args */
-            static function (array $vars, string $dim) {
+            static function (array $vars, string $dim): int {
                 /** @var Stats $stats */
                 $stats = $vars['stats'];            // pull the DTO from the scope
                 return self::statCountHelper($stats, $dim);
@@ -103,7 +103,7 @@ final class DslHelpers
                 self::class, var_export($dim,true), $id),
 
             // run-time
-            static function (array $v, string $dim, int $id) {
+            static function (array $v, string $dim, int $id): int {
                 return self::countById($v['stats'], $v['redis'], $dim, $id);
             }
         );

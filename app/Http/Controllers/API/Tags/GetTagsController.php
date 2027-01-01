@@ -154,16 +154,16 @@ class GetTagsController extends Controller
     protected function groupTags (Collection $rows): Collection
     {
         return $rows->groupBy(fn($row) => $row->category->key)
-            ->map(function (Collection $catGroup) {
+            ->map(function (Collection $catGroup): array {
                 $category = $catGroup->first()->category;
 
                 // Each pivot record represents a unique (Category, LitterObject) pair.
                 // Map each to a litter object with its contextual materials.
-                $litterObjects = $catGroup->map(function ($row) {
+                $litterObjects = $catGroup->map(function ($row): array {
                     return [
                         'id'        => $row->litterObject->id,
                         'key'       => $row->litterObject->key,
-                        'materials' => $row->materials->map(function ($material) {
+                        'materials' => $row->materials->map(function ($material): array {
                             return [
                                 'id'  => $material->id,
                                 'key' => $material->key,

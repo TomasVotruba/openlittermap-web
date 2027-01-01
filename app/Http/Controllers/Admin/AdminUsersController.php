@@ -94,7 +94,7 @@ class AdminUsersController extends Controller
             ->orderBy('users.id', $sortDir)
             ->paginate((int) ($request->input('per_page') ?? 25));
 
-        $paginated->through(function (User $user) {
+        $paginated->through(function (User $user): array {
             return [
                 'id' => $user->id,
                 'name' => $user->name,

@@ -143,7 +143,7 @@ abstract class Location extends Model
      */
     public function getPpmAttribute(): array
     {
-        return $this->cachedTimeSeries('ppm', function () {
+        return $this->cachedTimeSeries('ppm', function (): array {
             $rows = DB::table('metrics')
                 ->where('timescale', 3) // monthly
                 ->where('location_type', $this->getLocationType()->value)
@@ -176,7 +176,7 @@ abstract class Location extends Model
      */
     public function getRecentActivityAttribute(): array
     {
-        return $this->cachedTimeSeries('recent', function () {
+        return $this->cachedTimeSeries('recent', function (): array {
             $rows = DB::table('metrics')
                 ->where('timescale', 1) // daily
                 ->where('location_type', $this->getLocationType()->value)

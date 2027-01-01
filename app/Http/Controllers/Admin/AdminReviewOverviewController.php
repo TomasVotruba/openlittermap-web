@@ -21,7 +21,7 @@ class AdminReviewOverviewController extends Controller
     {
         $filters = $request->filters();
 
-        return response()->json(DB::transaction(function () use ($filters, $request) {
+        return response()->json(DB::transaction(function () use ($filters, $request): array {
             $now = CarbonImmutable::now('UTC');
             $pending = Photo::query()->awaitingAdminReview();
             $selection = $filters->apply(clone $pending)->toBase();

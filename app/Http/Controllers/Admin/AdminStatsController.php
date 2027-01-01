@@ -17,7 +17,7 @@ class AdminStatsController extends Controller
      */
     public function __invoke(): JsonResponse
     {
-        $stats = Cache::remember('admin:dashboard:stats', 60, function () {
+        $stats = Cache::remember('admin:dashboard:stats', 60, function (): array {
             $today = now()->startOfDay();
 
             // Queue totals — public photos awaiting admin approval

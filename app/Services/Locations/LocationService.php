@@ -71,7 +71,7 @@ class LocationService
      */
     public function getGlobalStats(): array
     {
-        return Cache::remember('global:stats:v5', 300, function () {
+        return Cache::remember('global:stats:v5', 300, function (): array {
             // Try metrics table first for accurate totals
             $metricsData = DB::table('metrics')
                 ->where('timescale', 0) // All-time
@@ -376,7 +376,7 @@ class LocationService
         $scope = $type->scopePrefix($id);
         $cacheKey = "breakdown:category:{$type->value}:{$id}:v5";
 
-        return Cache::remember($cacheKey, 3600, function () use ($scope) {
+        return Cache::remember($cacheKey, 3600, function () use ($scope): array {
             return $this->getDimensionBreakdown($scope, 'categories', 20);
         });
     }
@@ -389,7 +389,7 @@ class LocationService
         $scope = $type->scopePrefix($id);
         $cacheKey = "breakdown:object:{$type->value}:{$id}:v5";
 
-        return Cache::remember($cacheKey, 3600, function () use ($scope) {
+        return Cache::remember($cacheKey, 3600, function () use ($scope): array {
             return $this->getDimensionBreakdown($scope, 'objects', 20);
         });
     }
@@ -402,7 +402,7 @@ class LocationService
         $scope = $type->scopePrefix($id);
         $cacheKey = "breakdown:brand:{$type->value}:{$id}:v5";
 
-        return Cache::remember($cacheKey, 3600, function () use ($scope) {
+        return Cache::remember($cacheKey, 3600, function () use ($scope): array {
             return $this->getDimensionBreakdown($scope, 'brands', 10);
         });
     }

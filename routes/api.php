@@ -170,7 +170,7 @@ Route::post('/auth/token', [AuthTokenController::class, 'login'])
 Route::post('/auth/logout', [LoginController::class, 'logout'])
     ->middleware(['web', 'auth:web']);
 
-Route::post('/validate-token', function (Request $request) {
+Route::post('/validate-token', function (Request $request): array {
     return ['message' => 'valid'];
 })->middleware('auth:sanctum');
 

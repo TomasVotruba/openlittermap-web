@@ -144,7 +144,7 @@ class PhotoVisibilityTest extends TestCase
 
         \Illuminate\Support\Facades\Event::assertDispatched(
             \App\Events\TagsVerifiedByAdmin::class,
-            function ($event) use ($photo) {
+            function ($event) use ($photo): bool {
                 return $event->photo_id === $photo->id;
             }
         );

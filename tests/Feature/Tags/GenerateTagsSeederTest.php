@@ -151,7 +151,7 @@ class GenerateTagsSeederTest extends TestCase
             $materialModel = Materials::where('key', $materialKey)->first();
             $this->assertNotNull($materialModel, "Material record for key '{$materialKey}' not found.");
             $this->assertTrue(
-                $aggregatedMaterials->contains(function ($item) use ($materialModel) {
+                $aggregatedMaterials->contains(function ($item) use ($materialModel): bool {
                     return $item->id === $materialModel->id;
                 }),
                 "Failed asserting that material '{$materialKey}' is associated with cup."
@@ -162,7 +162,7 @@ class GenerateTagsSeederTest extends TestCase
             $materialModel = Materials::where('key', $materialKey)->first();
             if ($materialModel) {
                 $this->assertFalse(
-                    $aggregatedMaterials->contains(function ($item) use ($materialModel) {
+                    $aggregatedMaterials->contains(function ($item) use ($materialModel): bool {
                         return $item->id === $materialModel->id;
                     }),
                     "Failed asserting that material '{$materialKey}' is not associated with cup."

@@ -82,7 +82,7 @@ class ValidateBrands extends Command
             // Sort by count and limit to max objects
             if (is_array(reset($filteredObjects))) {
                 // New format - sort by count
-                uasort($filteredObjects, function($a, $b) {
+                uasort($filteredObjects, function($a, $b): int {
                     return ($b['count'] ?? 0) <=> ($a['count'] ?? 0);
                 });
             } else {

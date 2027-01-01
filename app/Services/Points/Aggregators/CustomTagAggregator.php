@@ -37,7 +37,7 @@ class CustomTagAggregator
             ->limit(20)
             ->get();
 
-        return $results->map(function($row) {
+        return $results->map(function($row): \stdClass {
             return (object)[
                 'key' => $row->key,
                 'qty' => (int)$row->qty,

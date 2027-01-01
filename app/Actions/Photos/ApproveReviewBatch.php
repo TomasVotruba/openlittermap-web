@@ -33,7 +33,7 @@ final class ApproveReviewBatch
             'photoTags.extraTags' => fn ($extras) => $extras->orderBy('id')->lockForUpdate(),
             ...ReviewTags::RELATIONS,
         ]);
-        $photos = $this->approve->run($eligible, matches: function (Photo $photo) use ($revisions, $revisionFor) {
+        $photos = $this->approve->run($eligible, matches: function (Photo $photo) use ($revisions, $revisionFor): bool {
             $revision = $revisionFor($photo, ReviewTags::forPhoto($photo));
 
             return $revision !== null && $revisions[$photo->id] === $revision;

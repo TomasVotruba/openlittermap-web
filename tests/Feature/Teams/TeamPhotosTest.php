@@ -825,7 +825,7 @@ class TeamPhotosTest extends TestCase
             ->assertOk();
 
         // TagsVerifiedByAdmin fires with correct photo data
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $photo->user_id
                 && $event->team_id === $this->schoolTeam->id;

@@ -36,7 +36,7 @@ class BrandValidator
         // Sort by count/percentage descending to prioritize high-frequency relationships
         if (is_array(reset($objects))) {
             // New format with detailed data
-            uasort($objects, function($a, $b) {
+            uasort($objects, function($a, $b): int {
                 $aCount = $a['count'] ?? $a;
                 $bCount = $b['count'] ?? $b;
                 return $bCount <=> $aCount;

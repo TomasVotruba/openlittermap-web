@@ -29,7 +29,7 @@ class PhotoTagsController extends Controller
     {
         $validatedData = $request->validated();
 
-        $result = DB::transaction(function () use ($validatedData, $request) {
+        $result = DB::transaction(function () use ($validatedData, $request): array {
             $photo = $this->lockForTagging($validatedData['photo_id']);
 
             // A retried POST must not append the same tags twice.
@@ -64,7 +64,7 @@ class PhotoTagsController extends Controller
     {
         $validatedData = $request->validated();
 
-        $photoTags = DB::transaction(function () use ($validatedData, $metrics, $request) {
+        $photoTags = DB::transaction(function () use ($validatedData, $metrics, $request): array {
             $photo = $this->lockForTagging($validatedData['photo_id']);
             UploadRevision::check($photo, $request->input('revision'));
 

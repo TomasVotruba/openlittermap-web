@@ -213,7 +213,7 @@ class PhotoApprovalRunTest extends TestCase
         Event::assertNotDispatched(TagsVerifiedByAdmin::class);
         Bus::assertNotDispatched(EvaluateUserAchievements::class);
         Mail::assertSentCount(1);
-        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail) {
+        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail): bool {
             $mail->assertHasSubject('Your OpenLitterMap account has been updated');
             $mail->assertSeeInHtml('607 of your data points');
             $mail->assertSeeInHtml('OpenLitterAI');
@@ -376,7 +376,7 @@ class PhotoApprovalRunTest extends TestCase
         $this->confirm($id);
         $this->owner->update(['email' => 'Current@Example.org', 'name' => '']);
         (new SendPhotoApprovalEmail($id))->handle();
-        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail) {
+        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail): bool {
             $mail->assertHasSubject('Your OpenLitterMap data points have been approved');
             $mail->assertSeeInHtml('Hi there');
             $mail->assertSeeInHtml('one of your data points');
@@ -412,7 +412,7 @@ class PhotoApprovalRunTest extends TestCase
         (new SendPhotoApprovalEmail($id))->handle();
 
         Mail::assertSentCount(1);
-        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail) use ($expectedCc) {
+        Mail::assertSent(PhotoApprovalsCompleted::class, function ($mail) use ($expectedCc): bool {
             $this->assertSame(['test@example.org'], array_column($mail->to, 'address'));
             $this->assertSame($expectedCc ? [$expectedCc] : [], array_column($mail->cc, 'address'));
             return true;

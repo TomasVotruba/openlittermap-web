@@ -255,7 +255,7 @@ class ProfileController extends Controller
         $data['stats']['streak'] = $this->calculateStreak($userScope, $userId);
 
         // Global stats + percentages — cached 5min, only for SPA dashboard
-        [$globalPhotos, $globalTags] = Cache::remember('profile:global_stats', 300, function () {
+        [$globalPhotos, $globalTags] = Cache::remember('profile:global_stats', 300, function (): array {
             $globalRow = DB::table('metrics')
                 ->where('timescale', 0)
                 ->where('location_type', LocationType::Global->value)

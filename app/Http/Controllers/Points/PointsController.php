@@ -69,7 +69,7 @@ class PointsController extends Controller
         // Check cache for public requests (no username filter)
         if (empty($params['username'])) {
             $cacheKey = $this->buildCacheKey($params);
-            return PublicMapCache::remember($request, $cacheKey, function () use ($params) {
+            return PublicMapCache::remember($request, $cacheKey, function () use ($params): array {
                 return $this->getPhotos($params);
             });
         }
@@ -370,7 +370,7 @@ class PointsController extends Controller
             ? $photos->getCollection()
             : $photos;
 
-        return $items->map(function ($photo) {
+        return $items->map(function ($photo): array {
             $isVerified = $photo->verified->isPublicReady();
 
             $properties = [

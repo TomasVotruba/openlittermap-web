@@ -176,7 +176,7 @@ class WorldClusterRollup
             throw new RuntimeException('Unsafe zoom 8 locking plan. Inspect clustering:update --explain.');
         }
 
-        return DB::transaction(function () use ($year) {
+        return DB::transaction(function () use ($year): bool {
             // The preview may already contain a withdrawn location. Never write it.
             $cells = $this->candidate(true, year: $year);
             if (DB::table('dirty_tiles')->where('attempts', '>', 0)->exists()) {
@@ -207,7 +207,7 @@ class WorldClusterRollup
     /** Expensive, read-only audit. The worker never runs the reference photo scans. */
     public function compare(?\Closure $beforeZoom = null): array
     {
-        return DB::transaction(function () use ($beforeZoom) {
+        return DB::transaction(function () use ($beforeZoom): array {
             $size = (float) config('clustering.tile_size');
             $this->ratios($size);
             $coverage = (array) DB::table('photos')->whereRaw(ClusteringService::ON_PUBLIC_MAP_SQL)

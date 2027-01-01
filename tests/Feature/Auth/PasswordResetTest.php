@@ -374,7 +374,7 @@ class PasswordResetTest extends TestCase
             'login' => 'person@example.com',
         ])->assertStatus(200);
 
-        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
+        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user): bool {
             // Step 2: Validate the token
             $this->postJson('/api/password/validate-token', [
                 'token' => $notification->token,
@@ -418,7 +418,7 @@ class PasswordResetTest extends TestCase
             'login' => 'adminguy',
         ])->assertStatus(200);
 
-        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
+        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user): bool {
             // Step 2: Use the token to reset
             $response = $this->postJson('/api/password/reset', [
                 'token' => $notification->token,

@@ -42,7 +42,7 @@ class AchievementServiceProvider extends ServiceProvider
         ], 'achievement.checker');
 
         // ── engine gets injected with an iterable of tagged checkers ─────
-        $this->app->singleton(AchievementEngine::class, function ($app) {
+        $this->app->singleton(AchievementEngine::class, function ($app): AchievementEngine {
             return new AchievementEngine(
                 $app->make(AchievementRepository::class),
                 $app->tagged('achievement.checker'),

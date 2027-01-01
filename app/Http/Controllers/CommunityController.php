@@ -20,7 +20,7 @@ class CommunityController extends Controller
                 self::class . 'statsByMonth',
                 // Clears cache at the start of next month
                 now()->addMonth()->startOfMonth()->startOfDay(),
-                function () {
+                function (): array {
                     return $this->getStatsByMonth();
                 }
             )

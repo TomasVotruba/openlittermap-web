@@ -33,7 +33,7 @@ class UserFactory extends Factory
 
     public function verified()
     {
-        return $this->state(function (array $attributes) {
+        return $this->state(function (array $attributes): array {
             return [
                 'verification_required' => false,
             ];

@@ -501,7 +501,7 @@ class AddNewTagsToPhotosTest extends TestCase
         $response->assertOk();
 
         // Event fires so ProcessPhotoMetrics runs → user appears on leaderboard
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id;
         });
 

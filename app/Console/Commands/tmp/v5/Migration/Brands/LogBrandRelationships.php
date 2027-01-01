@@ -244,7 +244,7 @@ class LogBrandRelationships extends Command
 
         // Sort brands preserving case-sensitive order
         $sortedBrands = array_keys($this->brandObjects);
-        usort($sortedBrands, function($a, $b) {
+        usort($sortedBrands, function($a, $b): int {
             // Check if starts with number
             $aIsNum = preg_match('/^[0-9]/', $a);
             $bIsNum = preg_match('/^[0-9]/', $b);

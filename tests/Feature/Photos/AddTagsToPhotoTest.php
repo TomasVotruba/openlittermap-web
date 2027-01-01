@@ -510,7 +510,7 @@ class AddTagsToPhotoTest extends TestCase
 
         Event::assertDispatched(
             TagsVerifiedByAdmin::class,
-            function (TagsVerifiedByAdmin $e) use ($photo) {
+            function (TagsVerifiedByAdmin $e) use ($photo): bool {
                 return $e->photo_id === $photo->id
                     && $e->state_id === null
                     && $e->city_id === null;

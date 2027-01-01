@@ -56,7 +56,7 @@ class TimeSeriesAggregator
 
     private function formatResults(Collection $results): array
     {
-        return $results->map(function($row) {
+        return $results->map(function($row): \stdClass {
             return (object)[
                 'bucket' => $row->bucket,
                 'photos' => (int)$row->photos,

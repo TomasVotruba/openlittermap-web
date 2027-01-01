@@ -25,7 +25,7 @@ class AdminResetTagsController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $reset = DB::transaction(function () use ($request) {
+        $reset = DB::transaction(function () use ($request): bool {
             // Serialize with the bulk worker so a stale reset cannot undo a committed approval.
             $photo = ReviewTags::lockForAdmin($request);
             if ($photo->verified->value >= VerificationStatus::ADMIN_APPROVED->value) {

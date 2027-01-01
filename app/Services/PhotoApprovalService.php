@@ -26,7 +26,7 @@ final class PhotoApprovalService
     /** Approve only the supplied tiles, never a new page calculated from an offset. */
     public function approvePage(int $userId, int $adminId, AdminReviewFilters $filters, array $revisions): array
     {
-        return DB::transaction(function () use ($adminId, $userId, $filters, $revisions) {
+        return DB::transaction(function () use ($adminId, $userId, $filters, $revisions): array {
             [$admin, $owner] = $this->batch->lockParticipants($adminId, $userId);
             abort_unless($admin && $owner, 404);
             $this->ensureIdle($userId);

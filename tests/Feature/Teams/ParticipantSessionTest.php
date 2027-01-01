@@ -509,7 +509,7 @@ class ParticipantSessionTest extends TestCase
         $this->assertTrue((bool) $photo->is_public);
         $this->assertNotNull($photo->team_approved_at);
 
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $this->facilitator->id;
         });
@@ -538,7 +538,7 @@ class ParticipantSessionTest extends TestCase
             ->assertOk();
 
         // TagsVerifiedByAdmin should fire with facilitator's user_id, not participant
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event): bool {
             return $event->user_id === $this->facilitator->id;
         });
     }

@@ -257,7 +257,7 @@ class SchoolApprovalPipelineTest extends TestCase
         $this->assertEquals($this->teacher->id, $photo->team_approved_by);
 
         // TagsVerifiedByAdmin fires → MetricsService processes
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $photo->user_id
                 && $event->country_id === $this->country->id
@@ -266,7 +266,7 @@ class SchoolApprovalPipelineTest extends TestCase
         });
 
         // SchoolDataApproved fires → notifications
-        Event::assertDispatched(SchoolDataApproved::class, function ($event) {
+        Event::assertDispatched(SchoolDataApproved::class, function ($event): bool {
             return $event->team->id === $this->schoolTeam->id
                 && $event->photoCount === 1;
         });

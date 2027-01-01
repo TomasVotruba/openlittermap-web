@@ -29,7 +29,7 @@ class DownloadTeamDataTest extends TestCase
 
         $response->assertOk();
         $response->assertJson(['success' => true]);
-        Mail::assertSent(function (ExportWithLink $mail) use ($leader, $team) {
+        Mail::assertSent(function (ExportWithLink $mail) use ($leader, $team): bool {
             $expectedPath = now()->format('Y/m/d') . "/" . now()->getTimestamp()
                 . "/_Team_OpenLitterMap_number-based_" . now()->format('Y-m-d_His')
                 . "_u{$leader->id}_t{$team->id}.csv";
@@ -116,7 +116,7 @@ class DownloadTeamDataTest extends TestCase
 
         $response->assertOk();
         $response->assertJson(['success' => true]);
-        Mail::assertSent(function (ExportWithLink $mail) use ($leader, $team) {
+        Mail::assertSent(function (ExportWithLink $mail) use ($leader, $team): bool {
             $expectedPath = now()->format('Y/m/d') . "/" . now()->getTimestamp()
                 . "_from_2025-01-01_to_2025-12-31"
                 . "/_Team_OpenLitterMap_number-based_" . now()->format('Y-m-d_His')

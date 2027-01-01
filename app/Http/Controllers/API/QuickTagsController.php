@@ -124,7 +124,7 @@ class QuickTagsController extends Controller
             }
         }
 
-        $tags = $rows->map(function ($row) use ($brandLookup) {
+        $tags = $rows->map(function ($row) use ($brandLookup): array {
             $key = $row->clo_id . ':' . ($row->type_id ?? 'null');
             $brand = $brandLookup[$key] ?? null;
 

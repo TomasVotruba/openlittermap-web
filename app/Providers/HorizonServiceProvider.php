@@ -32,7 +32,7 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
      */
     protected function gate()
     {
-        Gate::define('viewHorizon', function ($user) {
+        Gate::define('viewHorizon', function ($user): bool {
             return $user->hasRole('superadmin') && app(AdminTwoFactor::class)->passes($user);
         });
     }
@@ -42,7 +42,7 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
         $this->gate();
 
         // Check directly in every environment. A matching permission can answer a gate early.
-        Horizon::auth(function ($request) {
+        Horizon::auth(function ($request): bool {
             $user = $request->user();
 
             return $user?->hasRole('superadmin') && app(AdminTwoFactor::class)->passes($user);

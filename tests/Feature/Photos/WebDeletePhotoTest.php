@@ -79,7 +79,7 @@ class WebDeletePhotoTest extends TestCase
         $photo = Photo::factory()->for($owner)->create(['processed_at' => now(), 'processed_xp' => 20]);
         $level = DB::transactionLevel();
         $cleanupLevel = null;
-        $this->partialMock(DeletePhotoAction::class)->shouldReceive('deleteFiles')->once()->andReturnUsing(function () use (&$cleanupLevel): void {
+        $this->partialMock(DeletePhotoAction::class)->shouldReceive('deleteFiles')->once()->andReturnUsing(function () use (&$cleanupLevel): never {
             $cleanupLevel = DB::transactionLevel();
             throw new \RuntimeException('Storage offline');
         });

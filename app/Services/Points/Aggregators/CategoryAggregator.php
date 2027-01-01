@@ -52,7 +52,7 @@ class CategoryAggregator
             ->pluck('material_qty', 'id');
 
         // Combine base + materials
-        $results = $baseQuantities->map(function($category) use ($materialQuantities) {
+        $results = $baseQuantities->map(function($category) use ($materialQuantities): \stdClass {
             $baseQty = (int)$category->base_qty;
             $materialQty = (int)($materialQuantities[$category->id] ?? 0);
 

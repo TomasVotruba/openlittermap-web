@@ -48,7 +48,7 @@ trait MockRedisTrait
             isset($this->redisData[$key][$field]) ? (string) $this->redisData[$key][$field] : null
         );
 
-        $alias(['hmget'], function ($key, ...$fields) {
+        $alias(['hmget'], function ($key, ...$fields): array {
             // allow either hmget($key, 'a','b','c') or hmget($key, ['a','b','c'])
             if (count($fields) === 1 && is_array($fields[0])) {
                 $fields = $fields[0];
@@ -58,7 +58,7 @@ trait MockRedisTrait
 
         $alias(['hgetall'], fn ($key) => $this->redisData[$key] ?? []);
 
-        $alias(['hMSet','hmset'], function ($key, array $map) {
+        $alias(['hMSet','hmset'], function ($key, array $map): bool {
             foreach ($map as $field => $value) {
                 $this->redisData[$key][$field] = $value;
             }
@@ -85,7 +85,7 @@ trait MockRedisTrait
         $this->redisConn
             ->shouldReceive('hSetNx')
             ->withAnyArgs()
-            ->andReturnUsing(function($key, $field, $value) {
+            ->andReturnUsing(function($key, $field, $value): bool {
                 if (! isset($this->redisData[$key][$field])) {
                     $this->redisData[$key][$field] = $value;
                     return true;
@@ -95,7 +95,7 @@ trait MockRedisTrait
             ->byDefault();
 
         /* ---------- Sets -----------------------------------------------*/
-        $alias(['sIsMember', 'sismember'], function ($key, $slug) {
+        $alias(['sIsMember', 'sismember'], function ($key, $slug): bool {
             return in_array($slug, $this->redisData[$key] ?? [], true);
         });
 
@@ -106,7 +106,7 @@ trait MockRedisTrait
         });
 
         // actually add into the in-memory set
-        $alias(['sAdd', 'sadd'], function ($key, ...$members) {
+        $alias(['sAdd', 'sadd'], function ($key, ...$members): int {
             if (! isset($this->redisData[$key]) || ! is_array($this->redisData[$key])) {
                 $this->redisData[$key] = [];
             }
@@ -127,7 +127,7 @@ trait MockRedisTrait
         /* ---------- Lua / script helpers -------------------------------*/
         $this->redisConn->shouldReceive('script')->andReturn('fake‑sha')->byDefault();
 
-        $alias(['evalSha', 'evalsha'], function ($sha, $numKeys, ...$flatArgs) {
+        $alias(['evalSha', 'evalsha'], function ($sha, $numKeys, ...$flatArgs): int {
             $keys = array_slice($flatArgs, 0, $numKeys);
             $argv = array_slice($flatArgs, $numKeys);
 
@@ -169,14 +169,14 @@ trait MockRedisTrait
         $alias(['exists'], fn (): int     => 0);
 
         /* ---------- Simple-string writes ------------------------------*/
-        $alias(['set'], function ($key, $value) {
+        $alias(['set'], function ($key, $value): bool {
             // mimic a Redis SET
             $this->redisData[$key] = $value;
             return true;
         });
 
         /* ---------- Expiring writes (SETEX) ----------------------------*/
-        $alias(['setex'], function ($key, $ttl, $value) {
+        $alias(['setex'], function ($key, $ttl, $value): bool {
             // mimic a Redis SETEX (we ignore the TTL here)
             $this->redisData[$key] = $value;
             return true;
@@ -185,7 +185,7 @@ trait MockRedisTrait
         $this->redisConn
             ->shouldReceive('hMget')
             ->withAnyArgs()
-            ->andReturnUsing(function($key, ...$fields) {
+            ->andReturnUsing(function($key, ...$fields): array {
                 // same unwrap logic
                 if (count($fields) === 1 && is_array($fields[0])) {
                     $fields = $fields[0];
@@ -222,7 +222,7 @@ trait MockRedisTrait
         $factory
             ->shouldReceive('hSet')
             ->withAnyArgs()
-            ->andReturnUsing(function ($key, $field, $value) {
+            ->andReturnUsing(function ($key, $field, $value): int {
                 $this->redisData[$key][$field] = $value;
                 return 1;
             })

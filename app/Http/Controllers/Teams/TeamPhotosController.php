@@ -73,7 +73,7 @@ class TeamPhotosController extends Controller
         $this->applySafeguarding($photos->getCollection(), $team);
 
         // Transform to include new_tags format for frontend tag hydration
-        $photos->getCollection()->transform(function (Photo $photo) {
+        $photos->getCollection()->transform(function (Photo $photo): Photo {
             $this->addReviewTags($photo);
             return $photo;
         });
@@ -203,7 +203,7 @@ class TeamPhotosController extends Controller
             'is_public' => true,
             'team_approved_at' => now(),
             'team_approved_by' => $user->id,
-        ], function (Photo $photo) use ($request) {
+        ], function (Photo $photo) use ($request): bool {
             ReviewTags::checkRevision($request, $photo);
 
             return true;
@@ -305,7 +305,7 @@ class TeamPhotosController extends Controller
             ->get()
             ->keyBy('user_id');
 
-        $memberData = $members->map(function ($member) use ($photoStats, $pseudonyms, $team) {
+        $memberData = $members->map(function ($member) use ($photoStats, $pseudonyms, $team): array {
             $stats = $photoStats->get($member->id);
 
             return [
@@ -343,7 +343,7 @@ class TeamPhotosController extends Controller
 
             $participants = $team->participants()->orderBy('slot_number')->get();
 
-            $participantData = $participants->map(function ($p) use ($participantStats) {
+            $participantData = $participants->map(function ($p) use ($participantStats): array {
                 $stats = $participantStats->get($p->id);
 
                 return [
@@ -398,7 +398,7 @@ class TeamPhotosController extends Controller
             ->orderByDesc('created_at')
             ->limit(5000)
             ->get()
-            ->map(function ($photo) use ($team) {
+            ->map(function ($photo) use ($team): array {
                 $applySafeguarding = $team->safeguarding;
 
                 return [
@@ -551,7 +551,7 @@ class TeamPhotosController extends Controller
      */
     protected function teamPhotoStats(int $teamId): array
     {
-        return Cache::remember("team:{$teamId}:photo_stats", 120, function () use ($teamId) {
+        return Cache::remember("team:{$teamId}:photo_stats", 120, function () use ($teamId): array {
             $stats = DB::table('photos')
                 ->where('team_id', $teamId)
                 ->whereNull('deleted_at')

@@ -22,7 +22,7 @@ class PublicClusters
         $key = 'clusters:v5:g'.($generation ?? PublicMapCache::clusterVersion()).":geojson:$level:$limit:"
             .md5(json_encode([$bounds, $summary, $year]));
 
-        return Cache::remember($key, config('clustering.cache_ttl', 300), function () use ($level, $bounds, $summary, $year) {
+        return Cache::remember($key, config('clustering.cache_ttl', 300), function () use ($level, $bounds, $summary, $year): array {
             $rows = $this->grid->visibleCells($level, $bounds, year: $year);
             $json = json_encode($this->createGeoJsonPoints('clusters', $rows, true), JSON_THROW_ON_ERROR);
             $result = ['json' => $json, 'etag' => md5($json)];

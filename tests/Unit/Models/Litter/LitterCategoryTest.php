@@ -11,7 +11,7 @@ class LitterCategoryTest extends TestCase
 {
     public static function getCategories(): array
     {
-        return array_map(function ($category) {
+        return array_map(function ($category): array {
             return [$category];
         }, Photo::categories());
     }
@@ -67,7 +67,7 @@ class LitterCategoryTest extends TestCase
      */
     private function deleteArrValues(array $arr, array $remove): array
     {
-        return array_filter($arr, function ($e) use ($remove) {
+        return array_filter($arr, function ($e) use ($remove): bool {
             return !in_array($e, $remove);
         });
     }

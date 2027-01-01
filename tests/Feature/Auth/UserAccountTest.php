@@ -157,7 +157,7 @@ class UserAccountTest extends TestCase
 
         $this->postJson($this->registerRoute(), $this->validPayload());
 
-        Event::assertDispatched(Registered::class, function ($event) {
+        Event::assertDispatched(Registered::class, function ($event): bool {
             return $event->user->email === 'test@example.com';
         });
     }

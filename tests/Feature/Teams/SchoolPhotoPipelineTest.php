@@ -209,7 +209,7 @@ class SchoolPhotoPipelineTest extends TestCase
         // Without this event, the photo appears on the map but is never counted
         // in location totals, leaderboards, or XP.
 
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $this->student->id
                 && $event->country_id === $photo->country_id
@@ -230,7 +230,7 @@ class SchoolPhotoPipelineTest extends TestCase
 
         // ─── Step 9: SchoolDataApproved also fired (notifications) ────────────
 
-        Event::assertDispatched(SchoolDataApproved::class, function ($event) {
+        Event::assertDispatched(SchoolDataApproved::class, function ($event): bool {
             return $event->team->id === $this->schoolTeam->id
                 && $event->photoCount === 1;
         });

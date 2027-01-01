@@ -349,7 +349,7 @@ class AdminUsersTest extends TestCase
             ])
             ->assertOk();
 
-        Mail::assertQueued(SchoolManagerInvite::class, function ($mail) {
+        Mail::assertQueued(SchoolManagerInvite::class, function ($mail): bool {
             return $mail->hasTo($this->userA->email)
                 && $mail->user->id === $this->userA->id;
         });

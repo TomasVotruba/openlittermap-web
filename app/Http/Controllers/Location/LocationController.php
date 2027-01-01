@@ -48,7 +48,7 @@ class LocationController extends Controller
         $time = $this->resolveTimeFilter();
 
         $stats = $this->getStats(LocationType::Global, 0, $time);
-        $stats['contributors'] = Cache::remember('locations:global:contributors', 300, function () {
+        $stats['contributors'] = Cache::remember('locations:global:contributors', 300, function (): int {
             return (int) DB::table('metrics')
                 ->where('timescale', 0)
                 ->where('location_type', LocationType::Global->value)
@@ -57,7 +57,7 @@ class LocationController extends Controller
                 ->where('xp', '>', 0)
                 ->count();
         });
-        $stats['total_users'] = Cache::remember('locations:global:users_count', 300, function () {
+        $stats['total_users'] = Cache::remember('locations:global:users_count', 300, function (): int {
             return (int) DB::table('users')->count();
         });
 

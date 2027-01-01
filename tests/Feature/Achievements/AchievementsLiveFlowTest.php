@@ -59,7 +59,7 @@ class AchievementsLiveFlowTest extends TestCase
         $listener = app(ProcessPhotoMetrics::class);
         $listener->handle($event);
 
-        Queue::assertPushed(EvaluateUserAchievements::class, function ($job) use ($user) {
+        Queue::assertPushed(EvaluateUserAchievements::class, function ($job) use ($user): bool {
             return $job->userId === $user->id;
         });
     }

@@ -48,7 +48,7 @@ class ProcessDirtyTiles extends Command
         try {
             foreach ($tiles as $tileKey) {
                 try {
-                    $processed += DB::transaction(function () use ($service, $tileKey) {
+                    $processed += DB::transaction(function () use ($service, $tileKey): int {
                         $dirty = DB::table('dirty_tiles')->where('tile_key', $tileKey)
                             ->where('changed_at', '<=', now());
                         if (! $dirty->lockForUpdate()->first()) {

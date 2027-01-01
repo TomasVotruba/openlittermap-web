@@ -39,7 +39,7 @@ class ContributorAggregator
             ->limit(10)
             ->get();
 
-        return $results->map(function($user) {
+        return $results->map(function($user): \stdClass {
             return (object)[
                 'username' => $user->username,
                 'name' => $user->show_name_maps ? $user->name : null,

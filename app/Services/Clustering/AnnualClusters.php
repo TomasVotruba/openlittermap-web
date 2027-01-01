@@ -48,7 +48,7 @@ final class AnnualClusters
     /** Compare uncapped physical and world cells on a single snapshot, without writing. */
     public function compare(array $years, ?\Closure $beforeZoom = null): array
     {
-        return DB::transaction(function () use ($years, $beforeZoom) {
+        return DB::transaction(function () use ($years, $beforeZoom): array {
             $excluded = DB::table('photos')->whereRaw(ClusteringService::ON_PUBLIC_MAP_SQL)
                 ->whereRaw('(datetime IS NULL OR datetime < ? OR datetime >= ?)', MapYear::range(MapYear::FIRST, MapYear::current()))->count();
             $queue = DB::table('dirty_tiles')->selectRaw('COUNT(*) pending, COUNT(IF(attempts > 0,1,NULL)) failed')->first();

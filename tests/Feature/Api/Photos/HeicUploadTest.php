@@ -7,6 +7,7 @@ use App\Actions\Photos\MakeImageAction;
 use App\Exceptions\HeicConversionException;
 use App\Models\Users\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Process\Exceptions\ProcessTimedOutException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
@@ -346,10 +347,10 @@ class HeicUploadTest extends TestCase
         // heif-convert exceeds the timeout — Laravel wraps the Symfony timeout and
         // throws it from run(). Returning a Throwable from a fake makes run() throw it.
         Process::fake([
-            '*' => function () {
+            '*' => function (): ProcessTimedOutException {
                 $symfonyProcess = new \Symfony\Component\Process\Process(['heif-convert']);
 
-                return new \Illuminate\Process\Exceptions\ProcessTimedOutException(
+                return new ProcessTimedOutException(
                     new \Symfony\Component\Process\Exception\ProcessTimedOutException(
                         $symfonyProcess,
                         \Symfony\Component\Process\Exception\ProcessTimedOutException::TYPE_GENERAL
@@ -424,7 +425,7 @@ class HeicUploadTest extends TestCase
 
         // Simulate heif-convert: write the expected output AND a stray suffixed one.
         Process::fake([
-            '*' => function ($process) {
+            '*' => function ($process): int {
                 $output = $process->command[4];
                 copy(storage_path('framework/testing/1x1.jpg'), $output);
                 copy(storage_path('framework/testing/1x1.jpg'), preg_replace('/\.jpg$/', '-1.jpg', $output));
@@ -489,7 +490,7 @@ class HeicUploadTest extends TestCase
         );
 
         Process::fake([
-            '*' => function ($process) {
+            '*' => function ($process): int {
                 copy(storage_path('framework/testing/1x1.jpg'), $process->command[4]);
 
                 return 0;

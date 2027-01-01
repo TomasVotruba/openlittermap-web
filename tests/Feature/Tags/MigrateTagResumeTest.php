@@ -48,7 +48,7 @@ class MigrateTagResumeTest extends TestCase
         $totals = DB::table('metrics')->get()->map(fn ($r): array => [$r->uploads, $r->litter, $r->xp])->all();
         $calls = 0;
         $mock = Mockery::mock(GeneratePhotoSummaryService::class);
-        $mock->shouldReceive('run')->andReturnUsing(function ($photo) use (&$calls, $summaries) {
+        $mock->shouldReceive('run')->andReturnUsing(function ($photo) use (&$calls, $summaries): Photo {
             if (++$calls === 201) {
                 throw new RuntimeException('Simulated interruption in the second batch.');
             }

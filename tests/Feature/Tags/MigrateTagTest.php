@@ -672,7 +672,7 @@ class MigrateTagTest extends TestCase
     public function test_retirement_write_failure_rolls_back_the_transaction(): void
     {
         $tag = $this->observation();
-        \Illuminate\Support\Facades\Event::listen('eloquent.updated: '.LitterObject::class, function (): void {
+        \Illuminate\Support\Facades\Event::listen('eloquent.updated: '.LitterObject::class, function (): never {
             throw new \RuntimeException('Simulated retirement write failure.');
         });
         $this->migrate([], 1);
@@ -760,7 +760,7 @@ class MigrateTagTest extends TestCase
         $response->assertOk()->assertJson(['success' => true]);
 
         Mail::assertSent(ExportWithLink::class, 1);
-        Mail::assertSent(ExportWithLink::class, function (ExportWithLink $mail) use ($user, $scope, $layout) {
+        Mail::assertSent(ExportWithLink::class, function (ExportWithLink $mail) use ($user, $scope, $layout): bool {
             $this->assertTrue($mail->hasTo($user->email));
             Storage::disk('s3')->assertExists($mail->path);
             $csv = Storage::disk('s3')->get($mail->path);

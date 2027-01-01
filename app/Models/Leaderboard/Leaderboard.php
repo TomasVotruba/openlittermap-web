@@ -28,7 +28,7 @@ class Leaderboard extends Model
             ->get();
 
         return collect($userIds)
-            ->map(function ($xp, $userId) use ($users) {
+            ->map(function ($xp, $userId) use ($users): ?array {
                 /** @var User $user */
                 $user = $users->firstWhere('id', $userId);
                 if (!$user) {
@@ -37,7 +37,7 @@ class Leaderboard extends Model
 
                 $showTeamName = $user->active_team && $user->teams
                         ->where('pivot.team_id', $user->active_team)
-                        ->first(function ($value, $key) {
+                        ->first(function ($value, $key): bool {
                             return $value->pivot->show_name_leaderboards || $value->pivot->show_username_leaderboards;
                         });
 
@@ -50,7 +50,7 @@ class Leaderboard extends Model
                     'team' => $showTeamName ? $user->team->name : ''
                 ];
             })
-            ->filter(function ($user) {
+            ->filter(function ($user): bool {
                 return $user && $user['xp'] > 0;
             })
             ->values()

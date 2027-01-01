@@ -211,7 +211,7 @@ class ClusteringService
 
     public function clusterGlobal(int $zoom): int
     {
-        return DB::transaction(function () use ($zoom) {
+        return DB::transaction(function () use ($zoom): int {
             DB::table('clusters')->where('team_id', 0)->where('year', 0)
                 ->where('tile_key', config('clustering.global_tile_key'))->where('zoom', $zoom)->delete();
 

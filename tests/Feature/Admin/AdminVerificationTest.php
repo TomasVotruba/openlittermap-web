@@ -130,7 +130,7 @@ class AdminVerificationTest extends TestCase
             $photo->verified instanceof VerificationStatus ? $photo->verified->value : (int) $photo->verified
         );
 
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $photo->user_id
                 && $event->country_id === $this->country->id
@@ -319,7 +319,7 @@ class AdminVerificationTest extends TestCase
             $photo->verified instanceof VerificationStatus ? $photo->verified->value : (int) $photo->verified
         );
 
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo): bool {
             return $event->photo_id === $photo->id;
         });
     }

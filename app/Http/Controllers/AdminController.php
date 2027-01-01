@@ -37,7 +37,7 @@ class AdminController extends Controller
      */
     public function verify(Request $request): JsonResponse
     {
-        [$photo, $approved] = DB::transaction(function () use ($request) {
+        [$photo, $approved] = DB::transaction(function () use ($request): array {
             $photo = ReviewTags::lockForAdmin($request);
             if ($photo->summary === null) {
                 throw new HttpResponseException(response()->json([
@@ -151,7 +151,7 @@ class AdminController extends Controller
         // Replace the tags and approve in one transaction: a photo that is not in the queue
         // with its new tags keeps its old ones.
         $tags = ReviewTagReplacement::validated($request, allowLegacyObject: true);
-        [$photo, $approved] = DB::transaction(function () use ($request, $tags) {
+        [$photo, $approved] = DB::transaction(function () use ($request, $tags): array {
             $photo = ReviewTags::lockForAdmin($request);
             $wasApproved = $this->isApproved($photo);
 

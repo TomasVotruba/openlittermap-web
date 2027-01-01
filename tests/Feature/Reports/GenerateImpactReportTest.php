@@ -180,7 +180,7 @@ class GenerateImpactReportTest extends TestCase
         $response = $this->get("/impact/weekly/{$isoYear}/{$isoWeek}");
 
         $response->assertOk();
-        $response->assertViewHas('topBrands', function (array $brands) {
+        $response->assertViewHas('topBrands', function (array $brands): bool {
             return isset($brands['Test Brand']) && $brands['Test Brand'] === 3;
         });
     }

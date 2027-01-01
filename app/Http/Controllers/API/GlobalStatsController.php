@@ -18,7 +18,7 @@ class GlobalStatsController extends Controller
      */
     public function index(): JsonResponse
     {
-        $data = Cache::remember('global:stats-data', 300, function () {
+        $data = Cache::remember('global:stats-data', 300, function (): array {
             $row = DB::table('metrics')
                 ->where('timescale', 0)
                 ->where('location_type', LocationType::Global->value)

@@ -196,7 +196,7 @@ class SchoolTeamLifecycleTest extends TestCase
             ->count());
 
         // MetricsService event fired
-        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo, $team) {
+        Event::assertDispatched(TagsVerifiedByAdmin::class, function ($event) use ($photo, $team): bool {
             return $event->photo_id === $photo->id
                 && $event->user_id === $photo->user_id
                 && $event->team_id === $team->id;

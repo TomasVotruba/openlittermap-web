@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Broadcast;
 */
 
 // Channel, callback(user_id, wildcard)
-Broadcast::channel('App.User.{id}', function ($user, $id) {
+Broadcast::channel('App.User.{id}', function ($user, $id): bool {
     return (int) $user->id === (int) $id;
 });
 
@@ -22,11 +22,11 @@ Broadcast::channel('App.User.{id}', function ($user, $id) {
 // 	return true;
 // });
 
-Broadcast::channel('home', function (){
+Broadcast::channel('home', function (): bool {
     return true;
 });
 
-Broadcast::channel('main', function (){
+Broadcast::channel('main', function (): bool {
     return true;
 });
 

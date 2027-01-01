@@ -119,7 +119,7 @@ class MigrateTag extends Command
             $this->checkConnections();
             [$destinations, $quickTagsMoved, $typeId] = DB::transaction(function () use (
                 $source, $destination, $type, $prepare, $typeLink
-            ) {
+            ): array {
                 if (! $destination->exists) {
                     $destination->save();
                 }
@@ -196,7 +196,7 @@ class MigrateTag extends Command
                     break;
                 }
                 $started = microtime(true);
-                [$count, $quantity, $photoCount] = DB::transaction(function () use ($photoIds, $source, $destination, $typeId, $materialId, $destinations, $summaries, $metrics) {
+                [$count, $quantity, $photoCount] = DB::transaction(function () use ($photoIds, $source, $destination, $typeId, $materialId, $destinations, $summaries, $metrics): array {
                     $photos = Photo::withTrashed()->whereIn('id', $photoIds)->orderBy('id')->lockForUpdate()->get();
                     if ($materialId !== null) {
                         $this->addMissingMaterial($source->id, $materialId, $photos->modelKeys());

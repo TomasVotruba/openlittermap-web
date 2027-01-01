@@ -42,7 +42,7 @@ class AdminQueueController extends Controller
         }
 
         // Transform photos — build response manually to avoid Location accessor issues
-        $photos = $paginated->through(function (Photo $photo) use ($byUser) {
+        $photos = $paginated->through(function (Photo $photo) use ($byUser): array {
             $tags = ReviewTags::forPhoto($photo);
             return [
                 'id' => $photo->id,

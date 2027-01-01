@@ -69,7 +69,7 @@ class TeamsTest extends TestCase
             'teamType' => $this->communityType->id,
         ]);
 
-        Event::assertDispatched(TeamCreated::class, function ($event) {
+        Event::assertDispatched(TeamCreated::class, function ($event): bool {
             return $event->team->name === 'Event Team';
         });
     }
